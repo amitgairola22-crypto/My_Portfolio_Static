@@ -1,0 +1,23 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "sfp/project-grid",
+	"title": "Project Grid",
+	"category": "widgets",
+	"description": "Responsive card grid of portfolio projects. Pass 'featured: true' to show only featured projects.",
+	"textdomain": "my-ollie-child",
+	"attributes": {
+		"featured": {
+			"type": "boolean",
+			"default": false
+		},
+		"limit": {
+			"type": "number",
+			"default": 0
+		}
+	},
+	"supports": {
+		"html": false
+	},
+	"render": "file:./render.php"
+}

@@ -1,0 +1,28 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/theme.json",
+	"version": 3,
+	"title": "Light (Print / Box Score)",
+	"settings": {
+		"color": {
+			"palette": [
+				{ "name": "Brand", "slug": "primary", "color": "var(--gold-500)" },
+				{ "name": "Brand Accent", "slug": "primary-accent", "color": "var(--gold-200)" },
+				{ "name": "Brand Alt", "slug": "primary-alt", "color": "var(--accent-500)" },
+				{ "name": "Brand Alt Accent", "slug": "primary-alt-accent", "color": "var(--accent-600)" },
+				{ "name": "Contrast", "slug": "main", "color": "var(--n-950)" },
+				{ "name": "Contrast Accent", "slug": "main-accent", "color": "var(--n-700)" },
+				{ "name": "Base", "slug": "base", "color": "var(--n-100)" },
+				{ "name": "Base Accent", "slug": "secondary", "color": "var(--n-600)" },
+				{ "name": "Tint", "slug": "tertiary", "color": "var(--n-000)" },
+				{ "name": "Border Base", "slug": "border-light", "color": "rgba(11,10,8,.10)" },
+				{ "name": "Border Contrast", "slug": "border-dark", "color": "rgba(11,10,8,.34)" }
+			]
+		}
+	},
+	"styles": {
+		"color": {
+			"background": "var:preset|color|base",
+			"text": "var:preset|color|main"
+		}
+	}
+}

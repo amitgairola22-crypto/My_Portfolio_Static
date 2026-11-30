@@ -1,0 +1,152 @@
+{
+    "key": "group_sfp_settings",
+    "title": "Portfolio Settings",
+    "fields": [
+        {
+            "key": "field_sfp_tab_identity",
+            "label": "Identity",
+            "name": "tab_identity",
+            "type": "tab"
+        },
+        {
+            "key": "field_sfp_developer_name",
+            "label": "Developer Name",
+            "name": "developer_name",
+            "type": "text",
+            "instructions": "Your name or brand name shown in the header wordmark and footer.",
+            "default_value": "Amit Gairola"
+        },
+        {
+            "key": "field_sfp_tagline",
+            "label": "Tagline",
+            "name": "tagline",
+            "type": "text",
+            "instructions": "Short one-liner shown in the header subline.",
+            "default_value": "PHP & WordPress Developer"
+        },
+        {
+            "key": "field_sfp_bio",
+            "label": "Bio",
+            "name": "bio",
+            "type": "textarea",
+            "instructions": "Short bio for the footer and About page.",
+            "rows": 3
+        },
+        {
+            "key": "field_sfp_location",
+            "label": "Location",
+            "name": "location",
+            "type": "text",
+            "default_value": ""
+        },
+        {
+            "key": "field_sfp_contact_email",
+            "label": "Contact Email",
+            "name": "contact_email",
+            "type": "email"
+        },
+        {
+            "key": "field_sfp_tab_social",
+            "label": "Social Links",
+            "name": "tab_social",
+            "type": "tab"
+        },
+        {
+            "key": "field_sfp_social_links",
+            "label": "Social Links",
+            "name": "social_links",
+            "type": "group",
+            "layout": "table",
+            "sub_fields": [
+                {
+                    "key": "field_sfp_social_github",
+                    "label": "GitHub",
+                    "name": "github",
+                    "type": "url"
+                },
+                {
+                    "key": "field_sfp_social_linkedin",
+                    "label": "LinkedIn",
+                    "name": "linkedin",
+                    "type": "url"
+                },
+                {
+                    "key": "field_sfp_social_twitter",
+                    "label": "Twitter / X",
+                    "name": "twitter",
+                    "type": "url"
+                }
+            ]
+        },
+        {
+            "key": "field_sfp_tab_hero",
+            "label": "Hero",
+            "name": "tab_hero",
+            "type": "tab"
+        },
+        {
+            "key": "field_sfp_hero_role",
+            "label": "Role Label",
+            "name": "hero_role",
+            "type": "text",
+            "default_value": "Full-Stack Developer"
+        },
+        {
+            "key": "field_sfp_hero_heading",
+            "label": "Heading",
+            "name": "hero_heading",
+            "type": "text",
+            "default_value": "Build the web.<br>Own the stack."
+        },
+        {
+            "key": "field_sfp_hero_subtext",
+            "label": "Subtext",
+            "name": "hero_subtext",
+            "type": "textarea",
+            "rows": 2
+        },
+        {
+            "key": "field_sfp_hero_cta1_label",
+            "label": "CTA 1 Label",
+            "name": "hero_cta1_label",
+            "type": "text",
+            "default_value": "View my work"
+        },
+        {
+            "key": "field_sfp_hero_cta1_href",
+            "label": "CTA 1 URL",
+            "name": "hero_cta1_href",
+            "type": "text",
+            "default_value": "/projects/"
+        },
+        {
+            "key": "field_sfp_hero_cta2_label",
+            "label": "CTA 2 Label",
+            "name": "hero_cta2_label",
+            "type": "text",
+            "default_value": "Get in touch"
+        },
+        {
+            "key": "field_sfp_hero_cta2_href",
+            "label": "CTA 2 URL",
+            "name": "hero_cta2_href",
+            "type": "text",
+            "default_value": "/contact/"
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "options_page",
+                "operator": "==",
+                "value": "sfp-settings"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "active": true
+}

@@ -1,0 +1,46 @@
+{
+    "key": "group_sfp_testimonial",
+    "title": "Testimonial Fields",
+    "fields": [
+        {
+            "key": "field_sfp_testimonial_quote",
+            "label": "Quote",
+            "name": "quote",
+            "type": "textarea",
+            "rows": 4
+        },
+        {
+            "key": "field_sfp_testimonial_author_name",
+            "label": "Author Name",
+            "name": "author_name",
+            "type": "text"
+        },
+        {
+            "key": "field_sfp_testimonial_author_role",
+            "label": "Author Role / Title",
+            "name": "author_role",
+            "type": "text"
+        },
+        {
+            "key": "field_sfp_testimonial_company",
+            "label": "Company",
+            "name": "company",
+            "type": "text"
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "post_type",
+                "operator": "==",
+                "value": "sfp_testimonial"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "active": true
+}

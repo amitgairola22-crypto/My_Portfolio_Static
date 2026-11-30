@@ -1,0 +1,13 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "sfp/tech-stack",
+	"title": "Tech Stack",
+	"category": "widgets",
+	"description": "Displays technologies grouped by category (Frontend, Backend, Tooling, etc.).",
+	"textdomain": "my-ollie-child",
+	"supports": {
+		"html": false
+	},
+	"render": "file:./render.php"
+}

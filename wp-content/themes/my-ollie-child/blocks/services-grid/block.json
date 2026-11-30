@@ -1,0 +1,13 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "sfp/services-grid",
+	"title": "Services Grid",
+	"category": "widgets",
+	"description": "Card grid of services offered.",
+	"textdomain": "my-ollie-child",
+	"supports": {
+		"html": false
+	},
+	"render": "file:./render.php"
+}

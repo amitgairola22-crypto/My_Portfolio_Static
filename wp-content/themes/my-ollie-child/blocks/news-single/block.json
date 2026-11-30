@@ -1,0 +1,13 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "sfp/news-single",
+	"title": "News Single",
+	"category": "widgets",
+	"description": "Single blog-post view, used from templates/single.html. Referenced directly from a template file (not a patterns/*.php file), so get_queried_object_id() is safe here — see blocks/news-index for why that distinction matters in this theme.",
+	"textdomain": "my-ollie-child",
+	"supports": {
+		"html": false
+	},
+	"render": "file:./render.php"
+}

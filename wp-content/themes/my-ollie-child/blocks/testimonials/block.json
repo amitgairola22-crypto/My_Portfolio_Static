@@ -1,0 +1,13 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "sfp/testimonials",
+	"title": "Testimonials",
+	"category": "widgets",
+	"description": "Client testimonial cards fetched from the sfp_testimonial post type.",
+	"textdomain": "my-ollie-child",
+	"supports": {
+		"html": false
+	},
+	"render": "file:./render.php"
+}

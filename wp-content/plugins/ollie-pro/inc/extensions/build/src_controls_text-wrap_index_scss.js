@@ -1,0 +1,1 @@
+"use strict";(globalThis.webpackChunkollie_extensions||=[]).push([["src_controls_text-wrap_index_scss"],{37(s,e,t){t.r(e)}}]);

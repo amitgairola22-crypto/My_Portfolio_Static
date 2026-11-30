@@ -1,0 +1,13 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "sfp/news-index",
+	"title": "News Index",
+	"category": "widgets",
+	"description": "Paginated card grid of the real, imported client blog archive (templates/home.html). A custom block rather than a patterns/*.php file deliberately — patterns are eagerly evaluated at 'init', before pagination query vars exist for this request, so a pattern can't see which page of results to show; a block renders at the correct point in the request and can safely build its own WP_Query off get_query_var('paged').",
+	"textdomain": "my-ollie-child",
+	"supports": {
+		"html": false
+	},
+	"render": "file:./render.php"
+}
