@@ -583,6 +583,16 @@ div[class*="is-style-excerpt-truncate-"] .wp-block-post-excerpt__excerpt {
   ./themes/my-theme/ \
   user@host:/path/to/wp-content/themes/my-theme/</code></pre>
 <p class="wp-block-paragraph">rsync skips files that haven’t changed. Only the child theme is deployed, so WordPress itself, the parent theme, plugins and uploads are never touched. The server login is stored in GitHub Secrets, not in the repository.</p>
+<figure class="sfp-flow">
+<ol class="sfp-flow__steps" aria-label="Deployment steps">
+<li><strong>Push to main</strong><span>I push a change to the theme</span></li>
+<li><strong>GitHub Actions</strong><span>Checks out the repository</span></li>
+<li><strong>SSH</strong><span>Connects to the server and checks rsync responds</span></li>
+<li><strong>rsync</strong><span>Copies only the files that changed</span></li>
+<li><strong>Live theme</strong><span>The site runs the new version</span></li>
+</ol>
+<figcaption>From a push to an updated theme.</figcaption>
+</figure>
 <h2 class="wp-block-heading">What went wrong first</h2>
 <p class="wp-block-paragraph">The workflow file was short. Getting it to connect took an afternoon and four more commits.</p>
 <p class="wp-block-paragraph"><strong>The folder wasn’t where I expected.</strong> Managed hosts don’t all keep WordPress in the same place. My first version pointed at a path this host didn’t use, so I had to find the real one.</p>

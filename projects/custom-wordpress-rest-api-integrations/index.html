@@ -596,6 +596,15 @@ GET /wp-json/sfp/v1/settings</code></pre>
 <p class="wp-block-paragraph">Anything private, or anything that writes data, needs a real permission check. I go through that in <a href="/custom-wordpress-rest-api-endpoints/">my guide to building custom WordPress REST API endpoints</a>.</p>
 <h2 class="wp-block-heading">Using it from Astro</h2>
 <p class="wp-block-paragraph">The Astro front end calls the API while the site is being built. It gets the project list, fetches the full details for each project at the same time, and creates a page for every one. Visitors get finished HTML and never talk to WordPress.</p>
+<figure class="sfp-flow">
+<ol class="sfp-flow__steps" aria-label="How content reaches the visitor">
+<li><strong>WordPress</strong><span>Projects and custom fields</span></li>
+<li><strong>REST API</strong><span><code>/sfp/v1/projects</code> returns clean JSON</span></li>
+<li><strong>Astro build</strong><span>Creates a page for every project</span></li>
+<li><strong>Visitor</strong><span>Gets finished HTML</span></li>
+</ol>
+<figcaption>WordPress is only needed while the site is being built.</figcaption>
+</figure>
 <h2 class="wp-block-heading">What I’d improve next</h2>
 <p class="wp-block-paragraph">Right now, if WordPress can’t be reached during a build, the Astro site still builds, just without the projects. That’s worse than an error, because it looks like it worked. I’d make the build fail loudly, and move the API address into an environment variable.</p>
 </div>

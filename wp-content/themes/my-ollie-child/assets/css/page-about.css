@@ -401,3 +401,7 @@
 	.sfp-about-cta__actions .sfp-btn-brand,
 	.sfp-about-cta__actions .sfp-btn-ghost { text-align: center; }
 }
+
+/* Portrait */
+.sfp-about-hero__photo { float: right; width: 300px; height: auto; margin: 0 0 24px 48px; border-radius: 20px; border: 6px solid #FFFFFF; box-shadow: 0 12px 36px rgba(15,23,42,.16); }
+@media (max-width: 900px) { .sfp-about-hero__photo { float: none; display: block; width: 180px; margin: 0 0 20px; } }

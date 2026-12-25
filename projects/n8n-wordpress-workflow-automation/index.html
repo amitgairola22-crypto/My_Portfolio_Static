@@ -580,6 +580,15 @@ div[class*="is-style-excerpt-truncate-"] .wp-block-post-excerpt__excerpt {
 <h2 class="wp-block-heading">How it fits together</h2>
 <p class="wp-block-paragraph">The pattern is nearly always the same. Something happens in WordPress, a webhook tells n8n, and n8n passes the data to whichever tools need it. I host n8n myself, next to the WordPress sites it works with.</p>
 <p class="wp-block-paragraph">When n8n needs to read or write content, it uses the WordPress REST API with an Application Password. For custom post types and ACF fields, it calls custom endpoints directly.</p>
+<figure class="sfp-flow">
+<ol class="sfp-flow__steps" aria-label="Contact form workflow">
+<li><strong>Contact form</strong><span>A visitor sends an enquiry</span></li>
+<li><strong>Webhook</strong><span>WordPress passes it to n8n</span></li>
+<li><strong>n8n</strong><span>Sends the data where it’s needed</span></li>
+<li><strong>CRM, Slack and email</strong><span>Lead saved, team told, sender gets a reply</span></li>
+</ol>
+<figcaption>The contact form workflow. If the CRM request fails, n8n tries again and sends an alert.</figcaption>
+</figure>
 <h2 class="wp-block-heading">The workflows</h2>
 <ul class="wp-block-list">
 <li><strong>Contact form to CRM and Slack.</strong> A submission goes into the CRM, a summary goes to the team’s Slack channel, and the sender gets a reply by email.</li>

@@ -961,3 +961,22 @@ body,
 .sfp-project-body pre code { font-family: "IBM Plex Mono", Consolas, monospace; white-space: pre; }
 .sfp-project-body :not(pre) > code { padding: 1px 6px; border: 1px solid #BFDBFE; border-radius: 4px; background: #EFF6FF; color: #1D4ED8; font-family: "IBM Plex Mono", Consolas, monospace; font-size: .82em; }
 .sfp-project-body > h2 { margin-top: 2em !important; }
+
+/* Case study screenshots */
+.sfp-shot { max-width: 960px; margin: 32px 0; }
+.sfp-shot img { display: block; width: 100%; height: auto; border: 1px solid #CBD5E1; border-radius: 12px; }
+.sfp-shot--phone { max-width: 300px; }
+.sfp-shot--phone img { border-radius: 24px; }
+.sfp-project-body .sfp-shot figcaption, .sfp-project-body .sfp-flow figcaption { margin: 10px 0 0; font-size: 14px; line-height: 1.5; color: #475569; text-align: left; opacity: 1; }
+
+/* Case study flow diagrams */
+.sfp-flow { max-width: 960px; margin: 32px 0; }
+.sfp-project-body .sfp-flow__steps { display: flex; gap: 32px; margin: 0; padding: 0; list-style: none; }
+.sfp-project-body .sfp-flow__steps li { position: relative; flex: 1 1 0; min-width: 0; margin: 0; padding: 16px; border: 1px solid #BFDBFE; border-radius: 12px; background: #EFF6FF; }
+.sfp-flow__steps strong { display: block; color: #0F172A; font-size: 16px; line-height: 1.35; }
+.sfp-flow__steps span { display: block; margin-top: 6px; font-size: 14px; line-height: 1.5; color: #475569; overflow-wrap: anywhere; }
+.sfp-flow__steps li:not(:last-child)::after { content: "→"; position: absolute; top: 50%; right: -26px; transform: translateY(-50%); color: #2563EB; font-size: 20px; line-height: 1; }
+@media (max-width: 782px) {
+	.sfp-project-body .sfp-flow__steps { flex-direction: column; }
+	.sfp-flow__steps li:not(:last-child)::after { content: "↓"; top: auto; bottom: -26px; right: 50%; transform: translateX(50%); }
+}
