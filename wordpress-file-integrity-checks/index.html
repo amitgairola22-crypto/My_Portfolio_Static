@@ -40,7 +40,7 @@
     "url": "https://amitgairola.is-a.dev/"
    },
    "datePublished": "2026-12-25T09:00:00+05:30",
-   "dateModified": "2026-12-25T09:00:00+05:30",
+   "dateModified": "2026-12-25T11:30:00+05:30",
    "mainEntityOfPage": "https://amitgairola.is-a.dev/wordpress-file-integrity-checks/",
    "image": "https://amitgairola.is-a.dev/wp-content/uploads/2026/12/wordpress-file-integrity.jpg",
    "description": "Hacked WordPress sites often look completely normal. These are the file checks I’d run first, and the things they won’t catch.",
@@ -444,18 +444,18 @@ h1:where(.wp-block-heading).has-background,h2:where(.wp-block-heading).has-backg
 			<div class="sfp-news-single__content">
 
 <p class="wp-block-paragraph">Hacked WordPress sites often look completely normal. The homepage loads, the client is happy, and somewhere in a folder nobody opens there’s a PHP file that has no business being there.</p>
-<p class="wp-block-paragraph">You won’t spot that by looking at the site. You have to look at the files, and there are far too many to check by eye. That’s the idea behind file integrity checking, and it’s one part of the <a href="/projects/python-wordpress-security-monitor/">Python monitoring app</a> I built. You don’t need my app to get started, though. WP-CLI covers a good chunk of it.</p>
-<h2 class="wp-block-heading">Start with core</h2>
+<p class="wp-block-paragraph">You won’t spot that by looking at the site. You have to look at the files, and there are far too many to check by eye. That’s the idea behind a WordPress file integrity check, and it’s one part of the <a href="/projects/python-wordpress-security-monitor/">Python monitoring app</a> I built. You don’t need my app to get started, though. WP-CLI covers a good chunk of it.</p>
+<h2 class="wp-block-heading">Check WordPress core with wp core verify-checksums</h2>
 <pre class="wp-block-code"><code>wp core verify-checksums</code></pre>
 <p class="wp-block-paragraph">WordPress.org publishes a checksum for every core file. This command compares yours against the official list, and tells you about files that were changed and files that shouldn’t be there. Nobody should be editing core, so there’s very little to argue about in the results.</p>
 <p class="wp-block-paragraph">Plugins have their own version:</p>
 <pre class="wp-block-code"><code>wp plugin verify-checksums --all</code></pre>
 <p class="wp-block-paragraph">There’s a catch here. It only works for plugins hosted on WordPress.org. Premium plugins and your own custom ones have no public checksums to compare with, so “couldn’t verify” doesn’t mean “infected”. It means you’ll need another way to check.</p>
-<h2 class="wp-block-heading">Then look in uploads</h2>
+<h2 class="wp-block-heading">Look for PHP files in uploads</h2>
 <p class="wp-block-paragraph">If I only had time for one more check, it would be this:</p>
 <pre class="wp-block-code"><code>find wp-content/uploads -name '*.php'</code></pre>
 <p class="wp-block-paragraph">Uploads is for images and PDFs. It also has to be writable, which makes it a handy place to drop a script. Some plugins put a blank <code>index.php</code> in there to stop directory listing, so open what you find before you panic. Anything longer than a line or two needs an explanation.</p>
-<h2 class="wp-block-heading">Everything else needs a baseline</h2>
+<h2 class="wp-block-heading">Check custom themes and premium plugins with Python</h2>
 <p class="wp-block-paragraph">For custom themes and premium plugins, you make your own list. Hash every file while you know the site is clean, save the result, and compare against it later. The core of it in Python is short:</p>
 <pre class="wp-block-code"><code>import hashlib
 from pathlib import Path
@@ -477,10 +477,10 @@ def compare(old, new):
     }</code></pre>
 <p class="wp-block-paragraph">You’ll need Python 3.11 or newer for <code>file_digest</code>.</p>
 <p class="wp-block-paragraph">Keep the baseline somewhere other than the server you’re checking. If an attacker can edit your theme, they can edit your list of hashes as well.</p>
-<h2 class="wp-block-heading">The hard part is the noise</h2>
+<h2 class="wp-block-heading">Keep the alerts quiet enough to read</h2>
 <p class="wp-block-paragraph">Hashing files is easy. Getting alerts that people actually read is harder. Every plugin update changes a pile of files, and cache folders change all day long. If the thing emails you about all of it, you’ll have a filter sending those emails to the bin by Friday.</p>
 <p class="wp-block-paragraph">So skip the cache folders, and take a fresh baseline straight after each planned update. The alert you care about is the one that arrives when nobody was updating anything.</p>
-<h2 class="wp-block-heading">What it won’t catch</h2>
+<h2 class="wp-block-heading">What a file integrity check won’t catch</h2>
 <p class="wp-block-paragraph">A clean result means the files match. That’s all it means. Spam links injected into posts live in the database, and so does an extra admin account. Files won’t show you either, so check the users as well:</p>
 <pre class="wp-block-code"><code>wp user list --role=administrator</code></pre>
 <p class="wp-block-paragraph">If there’s a name on that list you don’t recognise, ask about it today.</p>
@@ -499,7 +499,7 @@ def compare(old, new):
 															<img width="768" height="403" src="/wp-content/uploads/2026/12/deploy-wordpress-github-actions.jpg" class="sfp-news-card__image wp-post-image" alt="GitHub Actions workflow file that deploys a WordPress theme with rsync" loading="lazy" decoding="async">													</a>
 						<div class="sfp-news-card__body">
 															<span class="sfp-news-card__cat">WordPress Development</span>
-														<h3 class="sfp-news-card__title"><a href="/deploy-wordpress-github-actions-rsync/">How I Deploy WordPress Themes Without FTP</a></h3>
+														<h3 class="sfp-news-card__title"><a href="/deploy-wordpress-github-actions-rsync/">How I Deploy WordPress Themes with GitHub Actions, Not FTP</a></h3>
 							<span class="sfp-news-card__date">December 25, 2026</span>
 							<p class="sfp-news-card__excerpt">A small GitHub Actions workflow that checks your PHP and sends a theme to the server with rsync, plus the one flag…</p>
 						</div>

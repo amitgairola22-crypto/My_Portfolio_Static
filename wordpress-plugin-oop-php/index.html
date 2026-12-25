@@ -40,7 +40,7 @@
     "url": "https://amitgairola.is-a.dev/"
    },
    "datePublished": "2026-09-05T09:00:00+00:00",
-   "dateModified": "2026-12-25T10:30:00+05:30",
+   "dateModified": "2026-12-25T11:30:00+05:30",
    "mainEntityOfPage": "https://amitgairola.is-a.dev/wordpress-plugin-oop-php/",
    "image": "https://amitgairola.is-a.dev/wp-content/uploads/2026/11/wordpress-php-oop-plugin.jpg",
    "description": "How I structure WordPress plugins with PHP classes, namespaces and dependency injection, so the code is easier to test, maintain and hand over.",
@@ -478,11 +478,11 @@ h1:where(.wp-block-heading).has-background,h2:where(.wp-block-heading).has-backg
 
 
 
-<p class="wp-block-paragraph">Here’s the structure I use for every serious plugin I build. Not a theoretical exercise — this is the pattern that’s survived code reviews, team handoffs, and the experience of opening your own code six months later.</p>
+<p class="wp-block-paragraph">Here’s the OOP structure I use for every serious WordPress plugin I build. Not a theoretical exercise — this is the pattern that’s survived code reviews, team handoffs, and the experience of opening your own code six months later.</p>
 
 
 
-<h2 class="wp-block-heading">The basic plugin class</h2>
+<h2 class="wp-block-heading">The main WordPress plugin class</h2>
 
 
 
@@ -523,7 +523,7 @@ class My_Plugin {
 
 
 
-<h2 class="wp-block-heading">Using namespaces to avoid collisions</h2>
+<h2 class="wp-block-heading">Using PHP namespaces to avoid plugin conflicts</h2>
 
 
 
@@ -547,11 +547,11 @@ add_action( 'plugins_loaded', array( Plugin::class, 'get_instance' ) );</code></
 
 
 
-<h2 class="wp-block-heading">Separating concerns with sub-classes</h2>
+<h2 class="wp-block-heading">Splitting a WordPress plugin into smaller classes</h2>
 
 
 
-<p class="wp-block-paragraph">When the main class gets complex, split it. Admin functionality in an Admin class. Front-end output in a Frontend class. REST API endpoints in an Api class. The main plugin class instantiates these and passes them any shared dependencies:</p>
+<p class="wp-block-paragraph">When the main class gets complex, split it. Admin functionality in an Admin class. Front-end output in a Frontend class. <a href="/custom-wordpress-rest-api-endpoints/">REST API endpoints</a> in an Api class. The main plugin class instantiates these and passes them any shared dependencies:</p>
 
 
 
@@ -570,7 +570,7 @@ add_action( 'plugins_loaded', array( Plugin::class, 'get_instance' ) );</code></
 
 
 
-<h2 class="wp-block-heading">Why this matters for maintenance</h2>
+<h2 class="wp-block-heading">Why OOP makes WordPress plugins easier to maintain</h2>
 
 
 
@@ -602,7 +602,7 @@ add_action( 'plugins_loaded', array( Plugin::class, 'get_instance' ) );</code></
 															<img width="768" height="403" src="/wp-content/uploads/2026/12/deploy-wordpress-github-actions.jpg" class="sfp-news-card__image wp-post-image" alt="GitHub Actions workflow file that deploys a WordPress theme with rsync" loading="lazy" decoding="async">													</a>
 						<div class="sfp-news-card__body">
 															<span class="sfp-news-card__cat">WordPress Development</span>
-														<h3 class="sfp-news-card__title"><a href="/deploy-wordpress-github-actions-rsync/">How I Deploy WordPress Themes Without FTP</a></h3>
+														<h3 class="sfp-news-card__title"><a href="/deploy-wordpress-github-actions-rsync/">How I Deploy WordPress Themes with GitHub Actions, Not FTP</a></h3>
 							<span class="sfp-news-card__date">December 25, 2026</span>
 							<p class="sfp-news-card__excerpt">A small GitHub Actions workflow that checks your PHP and sends a theme to the server with rsync, plus the one flag…</p>
 						</div>

@@ -40,7 +40,7 @@
     "url": "https://amitgairola.is-a.dev/"
    },
    "datePublished": "2026-09-22T09:00:00+00:00",
-   "dateModified": "2026-12-25T10:30:00+05:30",
+   "dateModified": "2026-12-25T11:30:00+05:30",
    "mainEntityOfPage": "https://amitgairola.is-a.dev/wordpress-performance-lighthouse-100/",
    "image": "https://amitgairola.is-a.dev/wp-content/uploads/2026/11/wordpress-performance-lighthouse.jpg",
    "description": "How a client’s WordPress site went from 54 to 97 on mobile PageSpeed: what I changed, in what order, and which steps made the biggest difference.",
@@ -443,11 +443,11 @@ h1:where(.wp-block-heading).has-background,h2:where(.wp-block-heading).has-backg
 		<div class="sfp-news-single__container">
 			<div class="sfp-news-single__content">
 				
-<p class="wp-block-paragraph">Google’s PageSpeed Insights uses Lighthouse under the hood, and while a perfect score is never the goal in itself, it’s a useful proxy for “this site loads fast and doesn’t do anything annoying.” The techniques that push a site toward 100 are the same ones that meaningfully reduce bounce rate and improve Core Web Vitals — the signals Google uses for ranking. Here’s the actual sequence of changes I made on a real client project, from 54 to 97 on mobile.</p>
+<p class="wp-block-paragraph">Google’s PageSpeed Insights uses Lighthouse under the hood, and while a perfect score is never the goal in itself, it’s a useful proxy for “this site loads fast and doesn’t do anything annoying.” The techniques that push a site toward 100 are the same ones that meaningfully reduce bounce rate and improve Core Web Vitals — the signals Google uses for ranking. Here’s the actual sequence of WordPress speed optimization changes I made on a real client project, from 54 to 97 on mobile.</p>
 
 
 
-<h2 class="wp-block-heading">Start with a real audit, not a template checklist</h2>
+<h2 class="wp-block-heading">Start with a real WordPress speed audit, not a template checklist</h2>
 
 
 
@@ -455,7 +455,7 @@ h1:where(.wp-block-heading).has-background,h2:where(.wp-block-heading).has-backg
 
 
 
-<h2 class="wp-block-heading">Images: the single biggest win on most sites</h2>
+<h2 class="wp-block-heading">Optimize images: the single biggest win on most sites</h2>
 
 
 
@@ -467,7 +467,7 @@ h1:where(.wp-block-heading).has-background,h2:where(.wp-block-heading).has-backg
 
 
 
-<h2 class="wp-block-heading">Render-blocking resources</h2>
+<h2 class="wp-block-heading">Remove render-blocking resources</h2>
 
 
 
@@ -479,11 +479,11 @@ h1:where(.wp-block-heading).has-background,h2:where(.wp-block-heading).has-backg
 
 
 
-<h2 class="wp-block-heading">Caching properly</h2>
+<h2 class="wp-block-heading">Set up WordPress caching properly</h2>
 
 
 
-<p class="wp-block-paragraph">Full-page caching is non-negotiable. Without it, every WordPress request triggers a full PHP and MySQL cycle. With a page cache, repeat visitors get a pre-built HTML file, the same as a static site. WP Rocket handles page cache, browser cache, database optimisation, and CSS/JS minification in one panel.</p>
+<p class="wp-block-paragraph">Full-page caching is non-negotiable. Without it, every WordPress request triggers a full PHP and MySQL cycle. With a page cache, repeat visitors get a pre-built HTML file, the same as a <a href="/static-wordpress-cloudflare-pages/">static WordPress site</a>. WP Rocket handles page cache, browser cache, database optimisation, and CSS/JS minification in one panel.</p>
 
 
 
@@ -491,7 +491,7 @@ h1:where(.wp-block-heading).has-background,h2:where(.wp-block-heading).has-backg
 
 
 
-<h2 class="wp-block-heading">The Core Web Vitals that actually moved the score</h2>
+<h2 class="wp-block-heading">Improving LCP, CLS and INP: the Core Web Vitals that moved the score</h2>
 
 
 

@@ -12,13 +12,13 @@
 <meta property="og:site_name" content="Amit Gairola">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://amitgairola.is-a.dev/deploy-wordpress-github-actions-rsync/">
-<meta property="og:title" content="How I Deploy WordPress Themes Without FTP">
+<meta property="og:title" content="How I Deploy WordPress Themes with GitHub Actions, Not FTP">
 <meta property="og:description" content="A small GitHub Actions workflow that checks your PHP and sends a theme to the server with rsync, plus the one flag you should be careful with.">
 <meta property="og:image" content="https://amitgairola.is-a.dev/wp-content/uploads/2026/12/deploy-wordpress-github-actions.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="How I Deploy WordPress Themes Without FTP">
+<meta name="twitter:title" content="How I Deploy WordPress Themes with GitHub Actions, Not FTP">
 <meta name="twitter:description" content="A small GitHub Actions workflow that checks your PHP and sends a theme to the server with rsync, plus the one flag you should be careful with.">
 <meta name="twitter:image" content="https://amitgairola.is-a.dev/wp-content/uploads/2026/12/deploy-wordpress-github-actions.jpg">
 <script type="application/ld+json">{
@@ -26,7 +26,7 @@
  "@graph": [
   {
    "@type": "Article",
-   "headline": "How I Deploy WordPress Themes Without FTP",
+   "headline": "How I Deploy WordPress Themes with GitHub Actions, Not FTP",
    "author": {
     "@type": "Person",
     "@id": "https://amitgairola.is-a.dev/#person",
@@ -40,7 +40,7 @@
     "url": "https://amitgairola.is-a.dev/"
    },
    "datePublished": "2026-12-25T09:00:00+05:30",
-   "dateModified": "2026-12-25T09:00:00+05:30",
+   "dateModified": "2026-12-25T11:30:00+05:30",
    "mainEntityOfPage": "https://amitgairola.is-a.dev/deploy-wordpress-github-actions-rsync/",
    "image": "https://amitgairola.is-a.dev/wp-content/uploads/2026/12/deploy-wordpress-github-actions.jpg",
    "description": "A small GitHub Actions workflow that checks your PHP and sends a theme to the server with rsync, plus the one flag you should be careful with.",
@@ -66,7 +66,7 @@
     {
      "@type": "ListItem",
      "position": 3,
-     "name": "How I Deploy WordPress Themes Without FTP",
+     "name": "How I Deploy WordPress Themes with GitHub Actions, Not FTP",
      "item": "https://amitgairola.is-a.dev/deploy-wordpress-github-actions-rsync/"
     }
    ]
@@ -434,7 +434,7 @@ h1:where(.wp-block-heading).has-background,h2:where(.wp-block-heading).has-backg
   <path d="m15 18-6-6 6-6"></path>
 </svg>				Articles			</a>
 							<span class="sfp-news-single__cat">WordPress Development</span>
-						<h1 class="sfp-news-single__title">How I Deploy WordPress Themes Without FTP</h1>
+						<h1 class="sfp-news-single__title">How I Deploy WordPress Themes with GitHub Actions, Not FTP</h1>
 			<span class="sfp-news-single__date">December 25, 2026</span>
 		</div>
 	</section>
@@ -444,11 +444,11 @@ h1:where(.wp-block-heading).has-background,h2:where(.wp-block-heading).has-backg
 			<div class="sfp-news-single__content">
 
 <p class="wp-block-paragraph">FTP deployment works right up until you forget a file. Or you upload the right file to the wrong folder. Or somebody fixed something directly on the server last month, didn’t mention it, and you’ve just overwritten it.</p>
-<p class="wp-block-paragraph">None of that is a skill problem. It’s what happens when a deploy depends on a person remembering things. I moved to GitHub Actions with rsync for this reason, and it’s one of the <a href="/projects/wordpress-cicd-github-actions/">projects on this site</a>. The basic version is smaller than people expect.</p>
-<h2 class="wp-block-heading">Decide what you’re deploying</h2>
+<p class="wp-block-paragraph">None of that is a skill problem. It’s what happens when a deploy depends on a person remembering things. I moved to GitHub Actions with rsync for this reason, and it’s one of the <a href="/projects/wordpress-cicd-github-actions/">projects on this site</a>. You can deploy a WordPress theme with GitHub Actions in one short file.</p>
+<h2 class="wp-block-heading">Decide which WordPress files to deploy</h2>
 <p class="wp-block-paragraph">Don’t put the whole WordPress install through the pipeline. Core and third-party plugins get updated on the server, and uploads belong to the client. What I want in Git is the code I wrote: the custom theme and any custom plugins.</p>
 <p class="wp-block-paragraph">This keeps the repo small. It also limits how much damage a bad deploy can do, which you’ll appreciate later.</p>
-<h2 class="wp-block-heading">The workflow</h2>
+<h2 class="wp-block-heading">The GitHub Actions workflow for WordPress</h2>
 <p class="wp-block-paragraph">Here’s a stripped-down version for a single theme. It goes in <code>.github/workflows/deploy.yml</code>:</p>
 <pre class="wp-block-code"><code>name: Deploy theme
 
@@ -490,7 +490,7 @@ jobs:
         run: rsync -az --delete "$THEME/" "$TARGET:$SITE_PATH/$THEME/"</code></pre>
 <p class="wp-block-paragraph">Set the PHP version to whatever your server runs. <code>SSH_TARGET</code> is the usual <code>user@host</code>, and <code>SITE_PATH</code> is the full path to the WordPress folder.</p>
 <p class="wp-block-paragraph">The syntax check looks almost too basic to include. Keep it. A missing semicolon in <code>functions.php</code> can take down the entire site, admin included, and this catches it before anything leaves GitHub.</p>
-<h2 class="wp-block-heading">Be careful with --delete</h2>
+<h2 class="wp-block-heading">Be careful with rsync --delete</h2>
 <p class="wp-block-paragraph">That flag removes anything on the server that isn’t in your repo. It’s what you want, because otherwise files you deleted months ago hang around forever. It’s also completely literal. Point it at <code>wp-content</code> instead of your theme folder and it will happily remove the client’s uploads.</p>
 <p class="wp-block-paragraph">So the first time, do a dry run from your own machine:</p>
 <pre class="wp-block-code"><code>rsync -az --delete --dry-run --itemize-changes \
@@ -498,10 +498,10 @@ jobs:
   user@host:/path/to/site/wp-content/themes/my-theme/</code></pre>
 <p class="wp-block-paragraph">Read the lines that start with <code>*deleting</code>. If one surprises you, stop and find out why it’s there. Quite often it’s that fix somebody made on the server and never told you about.</p>
 <p class="wp-block-paragraph">Watch the trailing slash on the source folder too. With it, rsync copies what’s inside the folder. Without it, you get <code>my-theme/my-theme</code> and a confusing ten minutes.</p>
-<h2 class="wp-block-heading">Two small things worth doing</h2>
+<h2 class="wp-block-heading">Two SSH settings worth getting right</h2>
 <p class="wp-block-paragraph">Make an SSH key just for deployments. If it leaks, you can revoke that one key without locking yourself out.</p>
 <p class="wp-block-paragraph">And save the server’s host key as a secret, as above. You’ll see tutorials switch off host checking to get rid of the error. That does get rid of it, but now your pipeline will trust whichever machine answers.</p>
-<h2 class="wp-block-heading">It won’t fix everything</h2>
+<h2 class="wp-block-heading">What WordPress CI/CD won’t fix</h2>
 <p class="wp-block-paragraph">Database changes still need their own plan. So do ACF fields, although ACF’s local JSON helps because field groups become files you can commit. And rolling back means reverting the commit and letting the workflow run again, so it isn’t instant.</p>
 <p class="wp-block-paragraph">I’d still take it over FTP on any site I expect to touch more than twice. Mostly because when someone asks “what changed?”, I can open the commit and look.</p>
 			</div>

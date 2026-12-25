@@ -40,7 +40,7 @@
     "url": "https://amitgairola.is-a.dev/"
    },
    "datePublished": "2026-10-25T09:00:00+00:00",
-   "dateModified": "2026-10-25T09:00:00+00:00",
+   "dateModified": "2026-12-25T11:30:00+05:30",
    "mainEntityOfPage": "https://amitgairola.is-a.dev/custom-wordpress-rest-api-endpoints/",
    "image": "https://amitgairola.is-a.dev/wp-content/uploads/2026/11/wordpress-rest-api.jpg",
    "description": "How to build custom WordPress REST API endpoints: registering routes, checking permissions, validating arguments and shaping the response.",
@@ -569,15 +569,15 @@ ol.is-style-list-boxed li:last-child {
 		<div class="sfp-news-single__container">
 			<div class="sfp-news-single__content">
 				
-<p class="wp-block-paragraph">Most WordPress developers have at least heard of the REST API. Many have used it to fetch posts from the front end. But the part that actually changes what you can build — writing your own custom endpoints — doesn’t get nearly as much attention. Here’s how to do it properly, with real code.</p>
+<p class="wp-block-paragraph">Most WordPress developers have at least heard of the REST API. Many have used it to fetch posts from the front end. But the part that actually changes what you can build — writing your own custom WordPress REST API endpoints — doesn’t get nearly as much attention. Here’s how to do it properly, with real code.</p>
 
 
 
-<h2 class="wp-block-heading">Why custom endpoints matter</h2>
+<h2 class="wp-block-heading">Why custom WordPress REST API endpoints matter</h2>
 
 
 
-<p class="wp-block-paragraph">WordPress’s built-in REST routes give you access to posts, pages, users, and taxonomies. That covers a lot of ground. But when you’re building a headless frontend or a third-party integration, you usually need data shaped differently than the defaults provide — or data from multiple sources combined into a single response.</p>
+<p class="wp-block-paragraph">WordPress’s built-in REST routes give you access to posts, pages, users, and taxonomies. That covers a lot of ground. But when you’re building a <a href="/headless-wordpress-astro-why-i-switched/">headless WordPress frontend</a> or a third-party integration, you usually need data shaped differently than the defaults provide — or data from multiple sources combined into a single response.</p>
 
 
 
@@ -615,7 +615,7 @@ function my_get_stats( WP_REST_Request $request ): WP_REST_Response {
 
 
 
-<h2 class="wp-block-heading">Authentication: when and how</h2>
+<h2 class="wp-block-heading">Authentication and permission_callback</h2>
 
 
 
@@ -631,7 +631,7 @@ function my_get_stats( WP_REST_Request $request ): WP_REST_Response {
 
 
 
-<h2 class="wp-block-heading">Validating input</h2>
+<h2 class="wp-block-heading">Validating REST API input with args</h2>
 
 
 
@@ -655,7 +655,7 @@ function my_get_stats( WP_REST_Request $request ): WP_REST_Response {
 
 
 
-<h2 class="wp-block-heading">Returning errors properly</h2>
+<h2 class="wp-block-heading">Returning errors with WP_Error</h2>
 
 
 
