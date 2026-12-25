@@ -581,8 +581,28 @@ div[class*="is-style-excerpt-truncate-"] .wp-block-post-excerpt__excerpt {
 	</div>
 	
 
-	<div class="entry-content sfp-page-wrap sfp-project-body wp-block-post-content wp-block-post-content-"><p class="wp-block-paragraph">Designed multi-step automation workflows connecting WordPress to CRM, email marketing, and Slack — cutting manual content ops by 80% with zero custom server code.</p>
-<p class="wp-block-paragraph">I wrote more about this in <a href="/wordpress-n8n-automation-workflows/">five WordPress automations built with n8n</a>.</p></div>
+	<div class="entry-content sfp-page-wrap sfp-project-body wp-block-post-content wp-block-post-content-">
+<p class="wp-block-paragraph">I used to spend about two hours a week on work about work: copying form submissions into a spreadsheet, posting “it’s live” in Slack, checking whether scheduled posts had really gone out. None of it was hard. It just kept interrupting the actual job, so I moved it into n8n.</p>
+<h2 class="wp-block-heading">The goal</h2>
+<p class="wp-block-paragraph">Take the repetitive steps away from people without adding another plugin to WordPress for every tool it needs to talk to.</p>
+<h2 class="wp-block-heading">How it fits together</h2>
+<p class="wp-block-paragraph">The pattern is nearly always the same. Something happens in WordPress, a webhook tells n8n, and n8n passes the data to whichever tools need it. I host n8n myself, next to the WordPress sites it works with.</p>
+<p class="wp-block-paragraph">When n8n needs to read or write content, it uses the WordPress REST API with an Application Password. For custom post types and ACF fields, it calls custom endpoints directly.</p>
+<h2 class="wp-block-heading">The workflows</h2>
+<ul class="wp-block-list">
+<li><strong>Contact form to CRM and Slack.</strong> A submission goes into the CRM, a summary goes to the team’s Slack channel, and the sender gets a reply by email.</li>
+<li><strong>Published post to Slack and a social draft.</strong> The team hears about it straight away, with a draft post ready to edit.</li>
+<li><strong>Weekly site summary.</strong> Every Monday morning, the site owner gets a short digest with drafts, recent changes and pending users.</li>
+<li><strong>New project to draft invoice.</strong> Creating a project in WordPress prepares the invoice, filled in from its custom fields.</li>
+<li><strong>New user to welcome emails.</strong> A registration adds the person to the right mailing list and starts the sequence.</li>
+</ul>
+<h2 class="wp-block-heading">Planning for failure</h2>
+<p class="wp-block-paragraph">An automation that fails quietly is worse than doing the job by hand, because nobody knows to check. In the contact form workflow, if the CRM request fails, n8n tries again and sends an alert. A lost enquiry could be a lost client, so that’s the one I’d never leave without it.</p>
+<h2 class="wp-block-heading">Where a person stays involved</h2>
+<p class="wp-block-paragraph">Invoices are created as drafts, and so are social posts. The workflow does the typing, and someone still reads it before it goes out. That’s a good rule for anything involving money or the public.</p>
+<h2 class="wp-block-heading">The result</h2>
+<p class="wp-block-paragraph">Each workflow takes an hour or two to set up, then runs in the background. The full breakdown of each one is in <a href="/wordpress-n8n-automation-workflows/">five WordPress automations I built with n8n</a>.</p>
+</div>
 
 </main>
 

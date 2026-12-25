@@ -581,7 +581,30 @@ div[class*="is-style-excerpt-truncate-"] .wp-block-post-excerpt__excerpt {
 	</div>
 	
 
-	<div class="entry-content sfp-page-wrap sfp-project-body wp-block-post-content wp-block-post-content-"><p class="wp-block-paragraph">A fully custom child theme built on a base WordPress theme with tailored templates, custom block styles, and FSE-ready patterns for a maintainable site architecture.</p></div>
+	<div class="entry-content sfp-page-wrap sfp-project-body wp-block-post-content wp-block-post-content-">
+<p class="wp-block-paragraph">The site you’re looking at runs on this theme. It’s a child theme built on Ollie, a WordPress block theme, and it’s the clearest example I can show of how I like to structure this kind of work.</p>
+<h2 class="wp-block-heading">The goal</h2>
+<p class="wp-block-paragraph">I wanted a site that looked nothing like its parent theme, but could still take parent theme updates. That rules out editing Ollie’s files. Everything custom had to live in the child theme, and it had to be organised well enough that I could find things again months later.</p>
+<h2 class="wp-block-heading">How it’s put together</h2>
+<p class="wp-block-paragraph"><code>functions.php</code> loads a set of small files, each with one job: post types, taxonomies, blocks, block styles, REST routes, meta tags and template helpers. Page layouts are block templates, so they can be opened in the Site Editor like any other full site editing theme.</p>
+<p class="wp-block-paragraph">The larger sections of the site are seven custom blocks:</p>
+<ul class="wp-block-list"><li>hero</li><li>project grid</li><li>services grid</li><li>tech stack</li><li>testimonials</li><li>article index</li><li>single article</li></ul>
+<p class="wp-block-paragraph">They’re all rendered in PHP, so there’s no JavaScript build step to maintain. Each block has its own folder with a <code>block.json</code> and a <code>render.php</code>, and the theme registers whatever it finds:</p>
+<pre class="wp-block-code"><code>foreach ( glob( $blocks_dir . '/*', GLOB_ONLYDIR ) as $dir ) {
+    if ( file_exists( $dir . '/block.json' ) ) {
+        register_block_type( $dir );
+    }
+}</code></pre>
+<p class="wp-block-paragraph">To add a block, I add a folder. Nothing else needs to change.</p>
+<h2 class="wp-block-heading">One place for colours and spacing</h2>
+<p class="wp-block-paragraph">Colours, spacing and corner sizes are CSS variables in a single tokens file, and <code>theme.json</code> points at those same variables. The editor loads the file too, so what you pick while editing matches what visitors see. I also turned off custom colours in the editor, which stops a site slowly collecting fifteen slightly different blues.</p>
+<h2 class="wp-block-heading">The parts that took some digging</h2>
+<p class="wp-block-paragraph"><strong>Tag pages showing the wrong content.</strong> The archive template had the post type set to regular posts, so pages for project tags didn’t reliably return projects. I fixed it in <code>pre_get_posts</code>, which corrects the main query before the template runs.</p>
+<p class="wp-block-paragraph"><strong>Extra work on every admin request.</strong> Ollie’s WooCommerce support was loading every theme pattern file each time an admin page opened. This site doesn’t have a shop, so I removed that hook in the admin and left the front end alone.</p>
+<p class="wp-block-paragraph"><strong>Old styles after an update.</strong> The theme’s CSS and JavaScript files use their last-modified time as the version number. When a file changes, browsers fetch the new one, and nobody has to remember to bump a number.</p>
+<h2 class="wp-block-heading">The result</h2>
+<p class="wp-block-paragraph">All the custom work sits in the child theme, separate from Ollie. The content model behind it has its own write-up in <a href="/projects/acf-powered-dynamic-website/">the ACF project</a>, and I’ve also written about <a href="/static-wordpress-cloudflare-pages/">hosting the finished site as static HTML</a>.</p>
+</div>
 
 </main>
 

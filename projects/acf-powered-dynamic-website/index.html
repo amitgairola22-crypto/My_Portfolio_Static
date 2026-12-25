@@ -581,7 +581,32 @@ div[class*="is-style-excerpt-truncate-"] .wp-block-post-excerpt__excerpt {
 	</div>
 	
 
-	<div class="entry-content sfp-page-wrap sfp-project-body wp-block-post-content wp-block-post-content-"><p class="wp-block-paragraph">Architected a flexible content system using Advanced Custom Fields, custom post types, and taxonomies — giving editors full control without coupling the design to any plugin.</p></div>
+	<div class="entry-content sfp-page-wrap sfp-project-body wp-block-post-content wp-block-post-content-">
+<p class="wp-block-paragraph">It’s easy to build a WordPress site where every page is one big block of content. It’s also easy to regret it, usually the first time someone asks to show the same project in three different places. This project is about avoiding that, and the example is the content model behind this portfolio.</p>
+<h2 class="wp-block-heading">The goal</h2>
+<p class="wp-block-paragraph">Add a project once and have it appear everywhere it should: the homepage, the projects page, the tag pages and the API. Changing the design shouldn’t mean touching the content, and changing the content shouldn’t mean opening a template.</p>
+<h2 class="wp-block-heading">The content model</h2>
+<p class="wp-block-paragraph">There are four custom post types: projects, technologies, testimonials and services. Projects also have a “tech stack” taxonomy, which is what creates pages like <a href="/stack/php/">everything I’ve built with PHP</a>.</p>
+<p class="wp-block-paragraph">Advanced Custom Fields holds the details that don’t belong in the main text. A project has:</p>
+<ul class="wp-block-list"><li>a live URL and a repository URL</li><li>the year</li><li>a “featured” switch</li><li>an image gallery</li></ul>
+<p class="wp-block-paragraph">The featured switch decides which projects appear on the homepage. The same project grid block handles both the homepage and the full list, and one attribute tells it which to show.</p>
+<h2 class="wp-block-heading">A settings page for everything else</h2>
+<p class="wp-block-paragraph">Name, tagline, location, contact email, social links and the homepage hero text sit on a single options page. Without that, small details like an email address end up copied into several templates, and sooner or later one of them is wrong.</p>
+<h2 class="wp-block-heading">Field groups in Git</h2>
+<p class="wp-block-paragraph">ACF normally keeps field definitions in the database, which makes them awkward to move between sites. Here they’re saved as JSON files inside the theme. They go through version control with the code that uses them, so a change to a field and the template that needs it can be committed together.</p>
+<h2 class="wp-block-heading">What happens if ACF is switched off</h2>
+<p class="wp-block-paragraph">ACF is still a plugin, and plugins get deactivated. The post types and taxonomies are registered in the theme’s own code, so the content stays visible in the admin. Site settings are read through a small helper with a fallback:</p>
+<pre class="wp-block-code"><code>function sfp_text( $field_key, $default = '' ) {
+    if ( ! function_exists( 'get_field' ) ) return $default;
+    $value = get_field( $field_key, 'option' );
+    return ( $value !== null &amp;&amp; $value !== '' ) ? $value : $default;
+}</code></pre>
+<p class="wp-block-paragraph">If ACF is missing or a setting is empty, that text falls back to a default instead of causing a fatal error.</p>
+<h2 class="wp-block-heading">One trade-off</h2>
+<p class="wp-block-paragraph">Registering post types in the theme is fine here because the theme and the content belong together. On a client site that might be redesigned in a few years, I’d put them in a small plugin, so a new theme doesn’t make the content disappear from the admin.</p>
+<h2 class="wp-block-heading">The result</h2>
+<p class="wp-block-paragraph">Adding a project means filling in one form. The templates pick it up from there, and so does <a href="/projects/custom-wordpress-rest-api-integrations/">the REST API built on the same content</a>.</p>
+</div>
 
 </main>
 

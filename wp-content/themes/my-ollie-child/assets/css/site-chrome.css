@@ -955,3 +955,9 @@ body,
 	}
 	.sfp-footer-brand { grid-column: auto; }
 }
+
+/* Case study code */
+.sfp-project-body > pre { max-width: var(--container-reading); box-sizing: border-box; margin: 1.6em 0; padding: 22px; overflow-x: auto; border-radius: 8px; background: #0C1527; color: #E2E8F0; font-size: 13px; line-height: 1.7; }
+.sfp-project-body pre code { font-family: "IBM Plex Mono", Consolas, monospace; white-space: pre; }
+.sfp-project-body :not(pre) > code { padding: 1px 6px; border: 1px solid #BFDBFE; border-radius: 4px; background: #EFF6FF; color: #1D4ED8; font-family: "IBM Plex Mono", Consolas, monospace; font-size: .82em; }
+.sfp-project-body > h2 { margin-top: 2em !important; }

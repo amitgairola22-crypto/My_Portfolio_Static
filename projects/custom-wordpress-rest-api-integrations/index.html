@@ -581,8 +581,32 @@ div[class*="is-style-excerpt-truncate-"] .wp-block-post-excerpt__excerpt {
 	</div>
 	
 
-	<div class="entry-content sfp-page-wrap sfp-project-body wp-block-post-content wp-block-post-content-"><p class="wp-block-paragraph">Built custom REST API endpoints and bidirectional integrations connecting WordPress with payment processors, CRMs, and data platforms using secure token-based auth.</p>
-<p class="wp-block-paragraph">I wrote more about this in <a href="/custom-wordpress-rest-api-endpoints/">building custom WordPress REST API endpoints</a>.</p></div>
+	<div class="entry-content sfp-page-wrap sfp-project-body wp-block-post-content wp-block-post-content-">
+<p class="wp-block-paragraph">A lot of my API work connects WordPress to something else. Client integrations aren’t always mine to show, so this write-up uses one I can open up fully: the API behind this portfolio, and the Astro front end I built to read from it.</p>
+<h2 class="wp-block-heading">The goal</h2>
+<p class="wp-block-paragraph">WordPress already has a REST API, but it returns data in WordPress’s shape. For a project card I’d have had to fetch the post, look up its tags, fetch the custom fields and find the image. I wanted one request that returned exactly what a front end needs, and nothing it doesn’t.</p>
+<h2 class="wp-block-heading">The endpoints</h2>
+<p class="wp-block-paragraph">There are four, all under a versioned namespace:</p>
+<pre class="wp-block-code"><code>GET /wp-json/sfp/v1/projects
+GET /wp-json/sfp/v1/projects/&lt;id&gt;
+GET /wp-json/sfp/v1/stats
+GET /wp-json/sfp/v1/settings</code></pre>
+<p class="wp-block-paragraph">The projects list can be filtered by category, by technology, or down to featured projects only. If the response ever has to change in a way that breaks things, that can go into a <code>v2</code> while <code>v1</code> carries on working.</p>
+<h2 class="wp-block-heading">Keeping the list light</h2>
+<p class="wp-block-paragraph">The list and the single project share one formatting function. The list leaves out the full content and the image gallery, and the single endpoint adds them:</p>
+<pre class="wp-block-code"><code>if ( $full ) {
+    $out['content'] = apply_filters( 'the_content', $post-&gt;post_content );
+    $out['gallery'] = sfp_project_gallery( $id );
+}</code></pre>
+<p class="wp-block-paragraph">With one function, the two responses can’t drift apart, and a list of projects doesn’t drag every article body along with it.</p>
+<h2 class="wp-block-heading">Deciding what’s public</h2>
+<p class="wp-block-paragraph">These endpoints need no login, because everything they return is already on the website. That’s a decision to make on purpose, not a default. They’re read-only, the filters are sanitised, and asking for a draft gets the same 404 as asking for something that doesn’t exist. Otherwise, anybody could guess IDs and read unpublished work.</p>
+<p class="wp-block-paragraph">Anything private, or anything that writes data, needs a real permission check. I go through that in <a href="/custom-wordpress-rest-api-endpoints/">my guide to building custom WordPress REST API endpoints</a>.</p>
+<h2 class="wp-block-heading">Using it from Astro</h2>
+<p class="wp-block-paragraph">The Astro front end calls the API while the site is being built. It gets the project list, fetches the full details for each project at the same time, and creates a page for every one. Visitors get finished HTML and never talk to WordPress.</p>
+<h2 class="wp-block-heading">What I’d improve next</h2>
+<p class="wp-block-paragraph">Right now, if WordPress can’t be reached during a build, the Astro site still builds, just without the projects. That’s worse than an error, because it looks like it worked. I’d make the build fail loudly, and move the API address into an environment variable.</p>
+</div>
 
 </main>
 
