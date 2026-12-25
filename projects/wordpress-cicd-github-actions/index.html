@@ -4,20 +4,20 @@
 	
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>WordPress CI/CD Deployment with GitHub Actions | Amit Gairola</title>
-<meta name="description" content="Automated the full deployment pipeline — lint, test, and push to production via SSH and Rsync on every merge to main, eliminating manual FTP deployments entirely.">
+<meta name="description" content="Automated WordPress theme deployment with GitHub Actions: every push to main sends the child theme to the server over SSH with rsync, with no manual uploads.">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://amitgairola.is-a.dev/projects/wordpress-cicd-github-actions/">
 <meta property="og:site_name" content="Amit Gairola">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://amitgairola.is-a.dev/projects/wordpress-cicd-github-actions/">
 <meta property="og:title" content="WordPress CI/CD Deployment with GitHub Actions | Amit Gairola">
-<meta property="og:description" content="Automated the full deployment pipeline — lint, test, and push to production via SSH and Rsync on every merge to main, eliminating manual FTP deployments entirely.">
+<meta property="og:description" content="Automated WordPress theme deployment with GitHub Actions: every push to main sends the child theme to the server over SSH with rsync, with no manual uploads.">
 <meta property="og:image" content="https://amitgairola.is-a.dev/wp-content/uploads/2026/12/amit-gairola-og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="WordPress CI/CD Deployment with GitHub Actions | Amit Gairola">
-<meta name="twitter:description" content="Automated the full deployment pipeline — lint, test, and push to production via SSH and Rsync on every merge to main, eliminating manual FTP deployments entirely.">
+<meta name="twitter:description" content="Automated WordPress theme deployment with GitHub Actions: every push to main sends the child theme to the server over SSH with rsync, with no manual uploads.">
 <meta name="twitter:image" content="https://amitgairola.is-a.dev/wp-content/uploads/2026/12/amit-gairola-og.jpg">
 <script type="application/ld+json">{
  "@context": "https://schema.org",
@@ -27,7 +27,7 @@
    "@id": "https://amitgairola.is-a.dev/projects/wordpress-cicd-github-actions/#webpage",
    "url": "https://amitgairola.is-a.dev/projects/wordpress-cicd-github-actions/",
    "name": "WordPress CI/CD Deployment with GitHub Actions | Amit Gairola",
-   "description": "Automated the full deployment pipeline — lint, test, and push to production via SSH and Rsync on every merge to main, eliminating manual FTP deployments entirely.",
+   "description": "Automated WordPress theme deployment with GitHub Actions: every push to main sends the child theme to the server over SSH with rsync, with no manual uploads.",
    "isPartOf": {
     "@id": "https://amitgairola.is-a.dev/#website"
    },
@@ -40,7 +40,7 @@
    "@type": "CreativeWork",
    "@id": "https://amitgairola.is-a.dev/projects/wordpress-cicd-github-actions/#project",
    "name": "WordPress CI/CD Deployment with GitHub Actions",
-   "description": "Automated the full deployment pipeline — lint, test, and push to production via SSH and Rsync on every merge to main, eliminating manual FTP deployments entirely.",
+   "description": "Automated WordPress theme deployment with GitHub Actions: every push to main sends the child theme to the server over SSH with rsync, with no manual uploads.",
    "url": "https://amitgairola.is-a.dev/projects/wordpress-cicd-github-actions/",
    "creator": {
     "@type": "Person",
@@ -568,13 +568,37 @@ div[class*="is-style-excerpt-truncate-"] .wp-block-post-excerpt__excerpt {
 		
 		
 		<h1 class="sfp-project-title wp-block-post-title">WordPress CI/CD Deployment with GitHub Actions</h1>
-		<div class="sfp-project-excerpt wp-block-post-excerpt"><p class="wp-block-post-excerpt__excerpt">Automated the full deployment pipeline — lint, test, and push to production via SSH and Rsync on every merge to main, eliminating manual FTP deployments entirely. </p></div>
+		<div class="sfp-project-excerpt wp-block-post-excerpt"><p class="wp-block-post-excerpt__excerpt">Automated WordPress theme deployment with GitHub Actions: every push to main sends the child theme to the server over SSH with rsync, with no manual uploads. </p></div>
 		<div class="taxonomy-sfp_stack sfp-stack-tags wp-block-post-terms"><a href="/stack/ci-cd/" rel="tag">CI/CD</a><span class="wp-block-post-terms__separator"> </span><a href="/stack/github-actions/" rel="tag">GitHub Actions</a><span class="wp-block-post-terms__separator"> </span><a href="/stack/rsync/" rel="tag">Rsync</a><span class="wp-block-post-terms__separator"> </span><a href="/stack/ssh/" rel="tag">SSH</a><span class="wp-block-post-terms__separator"> </span><a href="/stack/wordpress/" rel="tag">WordPress</a></div>
 	</div>
 	
 
-	<div class="entry-content sfp-page-wrap sfp-project-body wp-block-post-content wp-block-post-content-"><p class="wp-block-paragraph">Automated the full deployment pipeline — lint, test, and push to production via SSH and Rsync on every merge to main, eliminating manual FTP deployments entirely.</p>
-<p class="wp-block-paragraph">I wrote more about this in <a href="/deploy-wordpress-github-actions-rsync/">how I deploy WordPress themes with GitHub Actions and rsync</a>.</p></div>
+	<div class="entry-content sfp-page-wrap sfp-project-body wp-block-post-content wp-block-post-content-">
+<p class="wp-block-paragraph">While I was building a custom child theme on managed WordPress hosting, I was changing it many times a day. Uploading files by hand each time is slow, and it’s easy to miss one. So before doing much of the design work, I set up the deployment.</p>
+<h2 class="wp-block-heading">The goal</h2>
+<p class="wp-block-paragraph">Push to <code>main</code>, and the theme on the server updates itself. No FTP client, and no wondering whether the live file is the same as the one in Git.</p>
+<h2 class="wp-block-heading">How it works</h2>
+<p class="wp-block-paragraph">A GitHub Actions workflow runs on every push to <code>main</code>. It checks out the repository, connects to the host over SSH, and uses rsync to copy the child theme across. The heart of it is one command:</p>
+<pre class="wp-block-code"><code>rsync -rltv \
+  ./themes/my-theme/ \
+  user@host:/path/to/wp-content/themes/my-theme/</code></pre>
+<p class="wp-block-paragraph">rsync skips files that haven’t changed. Only the child theme is deployed, so WordPress itself, the parent theme, plugins and uploads are never touched. The server login is stored in GitHub Secrets, not in the repository.</p>
+<h2 class="wp-block-heading">What went wrong first</h2>
+<p class="wp-block-paragraph">The workflow file was short. Getting it to connect took an afternoon and four more commits.</p>
+<p class="wp-block-paragraph"><strong>The folder wasn’t where I expected.</strong> Managed hosts don’t all keep WordPress in the same place. My first version pointed at a path this host didn’t use, so I had to find the real one.</p>
+<p class="wp-block-paragraph"><strong>The SSH key wouldn’t work.</strong> I started with key authentication, tried another way of setting it up, and in the end switched to a password held in GitHub Secrets. It got the deployment running, but it isn’t how I’d leave it on a new project.</p>
+<p class="wp-block-paragraph">One small thing helped: before copying anything, the workflow asks the server for its rsync version. If the connection is broken, it stops there with a clear error and no files have moved.</p>
+<h2 class="wp-block-heading">The result</h2>
+<p class="wp-block-paragraph">I set it up on the first day of the theme build. After that afternoon the workflow file didn’t need another change for the rest of the project, which ran to more than 180 further commits over eight weeks.</p>
+<h2 class="wp-block-heading">What I’d do differently now</h2>
+<ul class="wp-block-list">
+<li><strong>Use a key made only for deployments,</strong> so it can be revoked without affecting anything else.</li>
+<li><strong>Check the server’s identity properly.</strong> This version skipped strict host checking. I’d save the server’s host key as a secret instead.</li>
+<li><strong>Check PHP syntax before deploying,</strong> so a typo can’t take the site down.</li>
+<li><strong>Remove deleted files.</strong> This setup only adds and updates, so old files stay on the server until someone clears them out.</li>
+</ul>
+<p class="wp-block-paragraph">I’ve put those improvements into a workflow you can copy, in <a href="/deploy-wordpress-github-actions-rsync/">how I deploy WordPress themes with GitHub Actions</a>.</p>
+</div>
 
 </main>
 
