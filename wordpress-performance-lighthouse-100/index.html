@@ -5,49 +5,76 @@
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com/">
 <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin>
-<title>How I Optimized a WordPress Site to Score 97 on Google Lighthouse – Amit Gairola | PHP &amp; WordPress Developer</title>
+<title>WordPress Speed: From 54 to 97 on Google Lighthouse</title>
+<meta name="description" content="How a client’s WordPress site went from 54 to 97 on mobile PageSpeed: what I changed, in what order, and which steps made the biggest difference.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://amitgairola.is-a.dev/wordpress-performance-lighthouse-100/">
+<meta property="og:site_name" content="Amit Gairola">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://amitgairola.is-a.dev/wordpress-performance-lighthouse-100/">
+<meta property="og:title" content="How I Optimized a WordPress Site to Score 97 on Google Lighthouse">
+<meta property="og:description" content="How a client’s WordPress site went from 54 to 97 on mobile PageSpeed: what I changed, in what order, and which steps made the biggest difference.">
+<meta property="og:image" content="https://amitgairola.is-a.dev/wp-content/uploads/2026/11/wordpress-performance-lighthouse.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="How I Optimized a WordPress Site to Score 97 on Google Lighthouse">
+<meta name="twitter:description" content="How a client’s WordPress site went from 54 to 97 on mobile PageSpeed: what I changed, in what order, and which steps made the biggest difference.">
+<meta name="twitter:image" content="https://amitgairola.is-a.dev/wp-content/uploads/2026/11/wordpress-performance-lighthouse.jpg">
+<script type="application/ld+json">{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Article",
+   "headline": "How I Optimized a WordPress Site to Score 97 on Google Lighthouse",
+   "author": {
+    "@type": "Person",
+    "@id": "https://amitgairola.is-a.dev/#person",
+    "name": "Amit Gairola",
+    "url": "https://amitgairola.is-a.dev/"
+   },
+   "publisher": {
+    "@type": "Person",
+    "@id": "https://amitgairola.is-a.dev/#person",
+    "name": "Amit Gairola",
+    "url": "https://amitgairola.is-a.dev/"
+   },
+   "datePublished": "2026-09-22T09:00:00+00:00",
+   "dateModified": "2026-12-25T10:30:00+05:30",
+   "mainEntityOfPage": "https://amitgairola.is-a.dev/wordpress-performance-lighthouse-100/",
+   "image": "https://amitgairola.is-a.dev/wp-content/uploads/2026/11/wordpress-performance-lighthouse.jpg",
+   "description": "How a client’s WordPress site went from 54 to 97 on mobile PageSpeed: what I changed, in what order, and which steps made the biggest difference."
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://amitgairola.is-a.dev/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Articles",
+     "item": "https://amitgairola.is-a.dev/articles/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "How I Optimized a WordPress Site to Score 97 on Google Lighthouse",
+     "item": "https://amitgairola.is-a.dev/wordpress-performance-lighthouse-100/"
+    }
+   ]
+  }
+ ]
+}</script>
 <link rel="dns-prefetch" href="//cdnjs.cloudflare.com">
 <link rel="dns-prefetch" href="//fonts.googleapis.com">
 
 
 
-<meta name="robots" content="index, follow">
-<link rel="canonical" href="/wordpress-performance-lighthouse-100/">
-<meta name="description" content="A client's site was scoring 54 on mobile PageSpeed. After a focused performance sprint, it hit 97. Here's exactly what I changed, in the order I changed it, and which steps made…">
-<meta property="og:site_name" content="Amit Gairola">
-<meta property="og:type" content="article">
-<meta property="og:url" content="/wordpress-performance-lighthouse-100/">
-<meta property="og:title" content="How I Optimized a WordPress Site to Score 97 on Google Lighthouse — Amit Gairola">
-<meta property="og:description" content="A client's site was scoring 54 on mobile PageSpeed. After a focused performance sprint, it hit 97. Here's exactly what I changed, in the order I changed it, and which steps made…">
-<meta property="og:image" content="/wp-content/uploads/2026/11/wordpress-performance-lighthouse.jpg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="How I Optimized a WordPress Site to Score 97 on Google Lighthouse — Amit Gairola">
-<meta name="twitter:description" content="A client's site was scoring 54 on mobile PageSpeed. After a focused performance sprint, it hit 97. Here's exactly what I changed, in the order I changed it, and which steps made…">
-<meta name="twitter:image" content="/wp-content/uploads/2026/11/wordpress-performance-lighthouse.jpg">
-<script type="application/ld+json">{
-    "@context": "https://schema.org",
-    "@type": "Article",
-    "headline": "How I Optimized a WordPress Site to Score 97 on Google Lighthouse — Amit Gairola",
-    "author": {
-        "@type": "Person",
-        "name": "Amit Gairola",
-        "url": "/"
-    },
-    "publisher": {
-        "@type": "Person",
-        "name": "Amit Gairola",
-        "url": "/"
-    },
-    "datePublished": "2026-09-22T09:00:00+00:00",
-    "dateModified": "2026-09-22T09:00:00+00:00",
-    "mainEntityOfPage": {
-        "@type": "WebPage",
-        "@id": "/wordpress-performance-lighthouse-100/"
-    },
-    "image": "/wp-content/uploads/2026/11/wordpress-performance-lighthouse.jpg"
-}</script>
 
 
 <style id="wp-img-auto-sizes-contain-inline-css">
@@ -307,10 +334,6 @@ h1:where(.wp-block-heading).has-background,h2:where(.wp-block-heading).has-backg
 <link rel="stylesheet" id="my-ollie-child-style-css" href="/wp-content/themes/my-ollie-child/style.css?ver=1.0.0" media="all">
 <link rel="stylesheet" id="ollie-css" href="/wp-content/themes/ollie/style.css?ver=1.0.0" media="all">
 <link rel="stylesheet" id="ollie-responsive-css" href="/wp-content/plugins/ollie-pro/inc/extensions/loader/responsive-controls/responsive-controls.css?ver=2.9.9.3" media="all">
-<link rel="EditURI" type="application/rsd+xml" title="RSD" href="/xmlrpc.php?rsd">
-<meta name="generator" content="WordPress 7.1.5">
-<link rel="canonical" href="/wordpress-performance-lighthouse-100/">
-<link rel="shortlink" href="/?p=579">
 <style>.blog .wp-block-post-template .wp-block-post:last-child .entry-content + .wp-block-separator, .archive .wp-block-post-template .wp-block-post:last-child .entry-content + .wp-block-separator, .blog .wp-block-post-template .wp-block-post:last-child .entry-content + .wp-block-separator, .search .wp-block-post-template .wp-block-post:last-child .wp-block-post-excerpt + .wp-block-separator { display: none; }</style><script id="wp-importmap" type="importmap">
 {"imports":{"@wordpress/interactivity":"/wp-includes/js/dist/script-modules/interactivity/index.min.js?ver=6a43cba92ed701f32cd9"}}
 </script>
@@ -389,13 +412,6 @@ h1:where(.wp-block-heading).has-background,h2:where(.wp-block-heading).has-backg
 
 
 		<span class="sfp-actions">
-			<span class="sfp-search">
-				<button type="button" class="sfp-iconbtn sfp-search__toggle" aria-label="Search" aria-haspopup="true" aria-expanded="false" aria-controls="sfp-search-panel"><svg width="20" height="20" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg></button>
-				<form class="sfp-search__panel" id="sfp-search-panel" action="/" method="get" role="search" hidden>
-					<input class="sfp-search__input" type="search" name="s" placeholder="Search…" aria-label="Search the site" value="">
-					<button type="submit" class="sfp-search__submit" aria-label="Submit search"><svg width="20" height="20" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg></button>
-				</form>
-			</span>
 			<a class="sfp-btn-brand" href="/contact/">Hire me</a>
 		</span>
 
@@ -476,7 +492,7 @@ h1:where(.wp-block-heading).has-background,h2:where(.wp-block-heading).has-backg
 
 
 
-<p class="wp-block-paragraph"><strong>Largest Contentful Paint (LCP)</strong> — usually the hero image or main heading. For the hero image, adding <code>fetchpriority="high"</code> to the img tag so the browser prioritises it over other resources moved LCP from 4.1 to 1.9 seconds on its own. If your LCP element is loaded via CSS <code>background-image</code>, switch it to an <code>img</code> element — browsers can’t preload background images.</p>
+<p class="wp-block-paragraph"><strong>Largest Contentful Paint (LCP)</strong> — usually the hero image or main heading. For the hero image, adding <code>fetchpriority="high"</code> to the img tag so the browser prioritises it over other resources moved LCP from 4.1 to 1.9 seconds on its own. If your LCP element is loaded via CSS <code>background-image</code>, switch it to an <code>img</code> element if you can. The browser only finds a background image after it has loaded the CSS. If you have to keep it as a background, add a <code>&lt;link rel="preload" as="image"&gt;</code> tag for it.</p>
 
 
 
@@ -489,6 +505,44 @@ h1:where(.wp-block-heading).has-background,h2:where(.wp-block-heading).has-backg
 
 
 <p class="wp-block-paragraph">Measure on Google’s PageSpeed Insights rather than local Lighthouse — mobile scores from Google’s servers reflect real-world conditions better than a throttled laptop simulation. The numbers from PSI are what actually matter for search ranking.</p>
+			</div>
+		</div>
+	</section>
+
+	<section class="sfp-news" aria-labelledby="keep-reading">
+		<div class="sfp-news__inner">
+			<h2 id="keep-reading">Keep reading</h2>
+			<div class="sfp-news__grid" style="grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr))">
+									<article class="sfp-news-card">
+						<a class="sfp-news-card__media" href="/headless-wordpress-astro-why-i-switched/">
+															<img width="768" height="403" src="/wp-content/uploads/2026/11/headless-wordpress-astro.jpg" class="sfp-news-card__image wp-post-image" alt="Laptop screen showing HTML and JavaScript code — headless WordPress and Astro development" loading="lazy" decoding="async">													</a>
+						<div class="sfp-news-card__body">
+															<span class="sfp-news-card__cat">WordPress Development</span>
+														<h3 class="sfp-news-card__title"><a href="/headless-wordpress-astro-why-i-switched/">Why I Switched to Headless WordPress + Astro — And What I Learned</a></h3>
+							<span class="sfp-news-card__date">November 10, 2026</span>
+							<p class="sfp-news-card__excerpt">After years of building traditional WordPress sites, I tried decoupling the backend from the frontend. Here's what actually changed, what surprised me,…</p>
+						</div>
+					</article>
+									<article class="sfp-news-card">
+						<a class="sfp-news-card__media" href="/static-wordpress-cloudflare-pages/">
+															<img width="768" height="403" src="/wp-content/uploads/2026/12/static-wordpress-cloudflare-pages.jpg" class="sfp-news-card__image wp-post-image" alt="Exported HTML source with a localhost stylesheet link replaced by a relative one" loading="lazy" decoding="async">													</a>
+						<div class="sfp-news-card__body">
+															<span class="sfp-news-card__cat">WordPress Development</span>
+														<h3 class="sfp-news-card__title"><a href="/static-wordpress-cloudflare-pages/">My Portfolio Is Built in WordPress, but There’s No WordPress on the Server</a></h3>
+							<span class="sfp-news-card__date">December 25, 2026</span>
+							<p class="sfp-news-card__excerpt">I build this site in WordPress and host it as plain HTML on Cloudflare Pages. Here’s what broke during the export, what…</p>
+						</div>
+					</article>
+									<article class="sfp-news-card">
+						<a class="sfp-news-card__media" href="/wordpress-plugin-oop-php/">
+															<img width="768" height="403" src="/wp-content/uploads/2026/11/wordpress-php-oop-plugin.jpg" class="sfp-news-card__image wp-post-image" alt="Laptop screen showing PHP code — object-oriented WordPress plugin development" loading="lazy" decoding="async">													</a>
+						<div class="sfp-news-card__body">
+															<span class="sfp-news-card__cat">WordPress Development</span>
+														<h3 class="sfp-news-card__title"><a href="/wordpress-plugin-oop-php/">PHP OOP for WordPress Plugins — Stop Writing Code You’ll Regret in Six Months</a></h3>
+							<span class="sfp-news-card__date">September 5, 2026</span>
+							<p class="sfp-news-card__excerpt">Procedural WordPress code scales until it doesn't. Here's how I structure plugins using classes, namespaces, and dependency injection — in a way…</p>
+						</div>
+					</article>
 			</div>
 		</div>
 	</section>
@@ -548,7 +602,7 @@ h1:where(.wp-block-heading).has-background,h2:where(.wp-block-heading).has-backg
 </footer>
 </div>
 <script type="speculationrules">
-{"prefetch":[{"source":"document","where":{"and":[{"href_matches":"/astro/*"},{"not":{"href_matches":["/astro/wp-*.php","/astro/wp-admin/*","/astro/wp-content/uploads/*","/astro/wp-content/*","/astro/wp-content/plugins/*","/astro/wp-content/themes/my-ollie-child/*","/astro/wp-content/themes/ollie/*","/astro/*\\?(.+)"]}},{"not":{"selector_matches":"a[rel~=\"nofollow\"]"}},{"not":{"selector_matches":".no-prefetch, .no-prefetch a"}}]},"eagerness":"conservative"}]}
+{"prefetch":[{"source":"document","where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":["/wp-*.php","/wp-admin/*","/wp-content/uploads/*","/wp-content/*","/wp-content/plugins/*","/wp-content/themes/my-ollie-child/*","/wp-content/themes/ollie/*","/*\\?(.+)"]}},{"not":{"selector_matches":"a[rel~=\"nofollow\"]"}},{"not":{"selector_matches":".no-prefetch, .no-prefetch a"}}]},"eagerness":"conservative"}]}
 </script>
 <script data-wp-router-options="{&quot;loadOnClientNavigation&quot;:true}" fetchpriority="low" id="@wordpress/block-library/navigation/view-js-module" src="/wp-includes/js/dist/script-modules/block-library/navigation/view.min.js?ver=1bf28ded04f9f188bdcb" type="module"></script>
 <script id="sfp-site-header-js" src="/wp-content/themes/my-ollie-child/assets/js/site-header.js?ver=1795684004"></script>

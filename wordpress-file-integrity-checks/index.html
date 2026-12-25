@@ -5,49 +5,76 @@
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com/">
 <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin>
-<title>Finding the File That Shouldn’t Be There: WordPress Integrity Checks – Amit Gairola | PHP &amp; WordPress Developer</title>
+<title>WordPress File Integrity Checks with WP-CLI and Python</title>
+<meta name="description" content="Hacked WordPress sites often look completely normal. These are the file checks I’d run first, and the things they won’t catch.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://amitgairola.is-a.dev/wordpress-file-integrity-checks/">
+<meta property="og:site_name" content="Amit Gairola">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://amitgairola.is-a.dev/wordpress-file-integrity-checks/">
+<meta property="og:title" content="Finding the File That Shouldn’t Be There: WordPress Integrity Checks">
+<meta property="og:description" content="Hacked WordPress sites often look completely normal. These are the file checks I’d run first, and the things they won’t catch.">
+<meta property="og:image" content="https://amitgairola.is-a.dev/wp-content/uploads/2026/12/wordpress-file-integrity.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Finding the File That Shouldn’t Be There: WordPress Integrity Checks">
+<meta name="twitter:description" content="Hacked WordPress sites often look completely normal. These are the file checks I’d run first, and the things they won’t catch.">
+<meta name="twitter:image" content="https://amitgairola.is-a.dev/wp-content/uploads/2026/12/wordpress-file-integrity.jpg">
+<script type="application/ld+json">{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Article",
+   "headline": "Finding the File That Shouldn’t Be There: WordPress Integrity Checks",
+   "author": {
+    "@type": "Person",
+    "@id": "https://amitgairola.is-a.dev/#person",
+    "name": "Amit Gairola",
+    "url": "https://amitgairola.is-a.dev/"
+   },
+   "publisher": {
+    "@type": "Person",
+    "@id": "https://amitgairola.is-a.dev/#person",
+    "name": "Amit Gairola",
+    "url": "https://amitgairola.is-a.dev/"
+   },
+   "datePublished": "2026-12-25T09:00:00+05:30",
+   "dateModified": "2026-12-25T09:00:00+05:30",
+   "mainEntityOfPage": "https://amitgairola.is-a.dev/wordpress-file-integrity-checks/",
+   "image": "https://amitgairola.is-a.dev/wp-content/uploads/2026/12/wordpress-file-integrity.jpg",
+   "description": "Hacked WordPress sites often look completely normal. These are the file checks I’d run first, and the things they won’t catch."
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://amitgairola.is-a.dev/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Articles",
+     "item": "https://amitgairola.is-a.dev/articles/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Finding the File That Shouldn’t Be There: WordPress Integrity Checks",
+     "item": "https://amitgairola.is-a.dev/wordpress-file-integrity-checks/"
+    }
+   ]
+  }
+ ]
+}</script>
 <link rel="dns-prefetch" href="//cdnjs.cloudflare.com">
 <link rel="dns-prefetch" href="//fonts.googleapis.com">
 
 
 
-<meta name="robots" content="index, follow">
-<link rel="canonical" href="/wordpress-file-integrity-checks/">
-<meta name="description" content="Hacked WordPress sites often look completely normal. These are the file checks I’d run first, and the things they won’t catch.">
-<meta property="og:site_name" content="Amit Gairola">
-<meta property="og:type" content="article">
-<meta property="og:url" content="/wordpress-file-integrity-checks/">
-<meta property="og:title" content="Finding the File That Shouldn’t Be There: WordPress Integrity Checks — Amit Gairola">
-<meta property="og:description" content="Hacked WordPress sites often look completely normal. These are the file checks I’d run first, and the things they won’t catch.">
-<meta property="og:image" content="/wp-content/uploads/2026/12/wordpress-file-integrity.jpg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Finding the File That Shouldn’t Be There: WordPress Integrity Checks — Amit Gairola">
-<meta name="twitter:description" content="Hacked WordPress sites often look completely normal. These are the file checks I’d run first, and the things they won’t catch.">
-<meta name="twitter:image" content="/wp-content/uploads/2026/12/wordpress-file-integrity.jpg">
-<script type="application/ld+json">{
-    "@context": "https://schema.org",
-    "@type": "Article",
-    "headline": "Finding the File That Shouldn’t Be There: WordPress Integrity Checks — Amit Gairola",
-    "author": {
-        "@type": "Person",
-        "name": "Amit Gairola",
-        "url": "/"
-    },
-    "publisher": {
-        "@type": "Person",
-        "name": "Amit Gairola",
-        "url": "/"
-    },
-    "datePublished": "2026-12-25T09:00:00+05:30",
-    "dateModified": "2026-12-25T09:00:00+05:30",
-    "mainEntityOfPage": {
-        "@type": "WebPage",
-        "@id": "/wordpress-file-integrity-checks/"
-    },
-    "image": "/wp-content/uploads/2026/12/wordpress-file-integrity.jpg"
-}</script>
 
 
 <style id="wp-img-auto-sizes-contain-inline-css">
@@ -307,9 +334,6 @@ h1:where(.wp-block-heading).has-background,h2:where(.wp-block-heading).has-backg
 <link rel="stylesheet" id="my-ollie-child-style-css" href="/wp-content/themes/my-ollie-child/style.css?ver=1.0.0" media="all">
 <link rel="stylesheet" id="ollie-css" href="/wp-content/themes/ollie/style.css?ver=1.0.0" media="all">
 <link rel="stylesheet" id="ollie-responsive-css" href="/wp-content/plugins/ollie-pro/inc/extensions/loader/responsive-controls/responsive-controls.css?ver=2.9.9.3" media="all">
-<link rel="EditURI" type="application/rsd+xml" title="RSD" href="/xmlrpc.php?rsd">
-<meta name="generator" content="WordPress 7.1.5">
-<link rel="canonical" href="/wordpress-file-integrity-checks/">
 <style>.blog .wp-block-post-template .wp-block-post:last-child .entry-content + .wp-block-separator, .archive .wp-block-post-template .wp-block-post:last-child .entry-content + .wp-block-separator, .blog .wp-block-post-template .wp-block-post:last-child .entry-content + .wp-block-separator, .search .wp-block-post-template .wp-block-post:last-child .wp-block-post-excerpt + .wp-block-separator { display: none; }</style><script id="wp-importmap" type="importmap">
 {"imports":{"@wordpress/interactivity":"/wp-includes/js/dist/script-modules/interactivity/index.min.js?ver=6a43cba92ed701f32cd9"}}
 </script>
@@ -388,13 +412,6 @@ h1:where(.wp-block-heading).has-background,h2:where(.wp-block-heading).has-backg
 
 
 		<span class="sfp-actions">
-			<span class="sfp-search">
-				<button type="button" class="sfp-iconbtn sfp-search__toggle" aria-label="Search" aria-haspopup="true" aria-expanded="false" aria-controls="sfp-search-panel"><svg width="20" height="20" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg></button>
-				<form class="sfp-search__panel" id="sfp-search-panel" action="/" method="get" role="search" hidden>
-					<input class="sfp-search__input" type="search" name="s" placeholder="Search…" aria-label="Search the site" value="">
-					<button type="submit" class="sfp-search__submit" aria-label="Submit search"><svg width="20" height="20" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg></button>
-				</form>
-			</span>
 			<a class="sfp-btn-brand" href="/contact/">Hire me</a>
 		</span>
 
@@ -470,6 +487,44 @@ def compare(old, new):
 		</div>
 	</section>
 
+	<section class="sfp-news" aria-labelledby="keep-reading">
+		<div class="sfp-news__inner">
+			<h2 id="keep-reading">Keep reading</h2>
+			<div class="sfp-news__grid" style="grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr))">
+									<article class="sfp-news-card">
+						<a class="sfp-news-card__media" href="/deploy-wordpress-github-actions-rsync/">
+															<img width="768" height="403" src="/wp-content/uploads/2026/12/deploy-wordpress-github-actions.jpg" class="sfp-news-card__image wp-post-image" alt="GitHub Actions workflow file that deploys a WordPress theme with rsync" loading="lazy" decoding="async">													</a>
+						<div class="sfp-news-card__body">
+															<span class="sfp-news-card__cat">WordPress Development</span>
+														<h3 class="sfp-news-card__title"><a href="/deploy-wordpress-github-actions-rsync/">How I Deploy WordPress Themes Without FTP</a></h3>
+							<span class="sfp-news-card__date">December 25, 2026</span>
+							<p class="sfp-news-card__excerpt">A small GitHub Actions workflow that checks your PHP and sends a theme to the server with rsync, plus the one flag…</p>
+						</div>
+					</article>
+									<article class="sfp-news-card">
+						<a class="sfp-news-card__media" href="/wordpress-plugin-oop-php/">
+															<img width="768" height="403" src="/wp-content/uploads/2026/11/wordpress-php-oop-plugin.jpg" class="sfp-news-card__image wp-post-image" alt="Laptop screen showing PHP code — object-oriented WordPress plugin development" loading="lazy" decoding="async">													</a>
+						<div class="sfp-news-card__body">
+															<span class="sfp-news-card__cat">WordPress Development</span>
+														<h3 class="sfp-news-card__title"><a href="/wordpress-plugin-oop-php/">PHP OOP for WordPress Plugins — Stop Writing Code You’ll Regret in Six Months</a></h3>
+							<span class="sfp-news-card__date">September 5, 2026</span>
+							<p class="sfp-news-card__excerpt">Procedural WordPress code scales until it doesn't. Here's how I structure plugins using classes, namespaces, and dependency injection — in a way…</p>
+						</div>
+					</article>
+									<article class="sfp-news-card">
+						<a class="sfp-news-card__media" href="/wordpress-n8n-automation-workflows/">
+															<img width="768" height="403" src="/wp-content/uploads/2026/11/wordpress-n8n-automation.jpg" class="sfp-news-card__image wp-post-image" alt="Code editor with syntax highlighting — WordPress and n8n workflow automation" loading="lazy" decoding="async">													</a>
+						<div class="sfp-news-card__body">
+															<span class="sfp-news-card__cat">Automation</span>
+														<h3 class="sfp-news-card__title"><a href="/wordpress-n8n-automation-workflows/">5 WordPress Automations I Built With n8n (And Why I’ll Never Go Back)</a></h3>
+							<span class="sfp-news-card__date">October 8, 2026</span>
+							<p class="sfp-news-card__excerpt">I've replaced hours of manual admin work with n8n workflows that run automatically — contact form to CRM, post published to Slack,…</p>
+						</div>
+					</article>
+			</div>
+		</div>
+	</section>
+
 </div>
 
 </main>
@@ -525,7 +580,7 @@ def compare(old, new):
 </footer>
 </div>
 <script type="speculationrules">
-{"prefetch":[{"source":"document","where":{"and":[{"href_matches":"/astro/*"},{"not":{"href_matches":["/astro/wp-*.php","/astro/wp-admin/*","/astro/wp-content/uploads/*","/astro/wp-content/*","/astro/wp-content/plugins/*","/astro/wp-content/themes/my-ollie-child/*","/astro/wp-content/themes/ollie/*","/astro/*\\?(.+)"]}},{"not":{"selector_matches":"a[rel~=\"nofollow\"]"}},{"not":{"selector_matches":".no-prefetch, .no-prefetch a"}}]},"eagerness":"conservative"}]}
+{"prefetch":[{"source":"document","where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":["/wp-*.php","/wp-admin/*","/wp-content/uploads/*","/wp-content/*","/wp-content/plugins/*","/wp-content/themes/my-ollie-child/*","/wp-content/themes/ollie/*","/*\\?(.+)"]}},{"not":{"selector_matches":"a[rel~=\"nofollow\"]"}},{"not":{"selector_matches":".no-prefetch, .no-prefetch a"}}]},"eagerness":"conservative"}]}
 </script>
 <script data-wp-router-options="{&quot;loadOnClientNavigation&quot;:true}" fetchpriority="low" id="@wordpress/block-library/navigation/view-js-module" src="/wp-includes/js/dist/script-modules/block-library/navigation/view.min.js?ver=1bf28ded04f9f188bdcb" type="module"></script>
 <script id="sfp-site-header-js" src="/wp-content/themes/my-ollie-child/assets/js/site-header.js?ver=1795684004"></script>

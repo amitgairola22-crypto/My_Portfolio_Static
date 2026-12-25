@@ -5,23 +5,55 @@
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com/">
 <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin>
-<title>High-Performance WordPress Architecture &amp; Static Delivery – Amit Gairola | PHP &amp; WordPress Developer</title>
+<title>High-Performance WordPress Architecture | Amit Gairola</title>
+<meta name="description" content="Rebuilt a high-traffic site's caching layer, image pipeline, and CDN configuration to achieve Google Core Web Vitals passing scores and sub-1.5 s LCP.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://amitgairola.is-a.dev/projects/high-performance-wordpress-architecture/">
+<meta property="og:site_name" content="Amit Gairola">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://amitgairola.is-a.dev/projects/high-performance-wordpress-architecture/">
+<meta property="og:title" content="High-Performance WordPress Architecture | Amit Gairola">
+<meta property="og:description" content="Rebuilt a high-traffic site's caching layer, image pipeline, and CDN configuration to achieve Google Core Web Vitals passing scores and sub-1.5 s LCP.">
+<meta property="og:image" content="https://amitgairola.is-a.dev/wp-content/uploads/2026/12/amit-gairola-og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="High-Performance WordPress Architecture | Amit Gairola">
+<meta name="twitter:description" content="Rebuilt a high-traffic site's caching layer, image pipeline, and CDN configuration to achieve Google Core Web Vitals passing scores and sub-1.5 s LCP.">
+<meta name="twitter:image" content="https://amitgairola.is-a.dev/wp-content/uploads/2026/12/amit-gairola-og.png">
+<script type="application/ld+json">{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://amitgairola.is-a.dev/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Projects",
+     "item": "https://amitgairola.is-a.dev/projects/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "High-Performance WordPress Architecture & Static Delivery",
+     "item": "https://amitgairola.is-a.dev/projects/high-performance-wordpress-architecture/"
+    }
+   ]
+  }
+ ]
+}</script>
 <link rel="dns-prefetch" href="//cdnjs.cloudflare.com">
 <link rel="dns-prefetch" href="//fonts.googleapis.com">
 
 
 
-<meta name="robots" content="index, follow">
-<link rel="canonical" href="/projects/high-performance-wordpress-architecture/">
-<meta name="description" content="Rebuilt a high-traffic site's caching layer, image pipeline, and CDN configuration to achieve Google Core Web Vitals passing scores and sub-1.5 s LCP.">
-<meta property="og:site_name" content="Amit Gairola">
-<meta property="og:type" content="article">
-<meta property="og:url" content="/projects/high-performance-wordpress-architecture/">
-<meta property="og:title" content="High-Performance WordPress Architecture &amp; Static Delivery — Amit Gairola">
-<meta property="og:description" content="Rebuilt a high-traffic site's caching layer, image pipeline, and CDN configuration to achieve Google Core Web Vitals passing scores and sub-1.5 s LCP.">
-<meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="High-Performance WordPress Architecture &amp; Static Delivery — Amit Gairola">
-<meta name="twitter:description" content="Rebuilt a high-traffic site's caching layer, image pipeline, and CDN configuration to achieve Google Core Web Vitals passing scores and sub-1.5 s LCP.">
 
 
 <style id="wp-img-auto-sizes-contain-inline-css">
@@ -418,10 +450,6 @@ div[class*="is-style-excerpt-truncate-"] .wp-block-post-excerpt__excerpt {
 <link rel="stylesheet" id="my-ollie-child-style-css" href="/wp-content/themes/my-ollie-child/style.css?ver=1.0.0" media="all">
 <link rel="stylesheet" id="ollie-css" href="/wp-content/themes/ollie/style.css?ver=1.0.0" media="all">
 <link rel="stylesheet" id="ollie-responsive-css" href="/wp-content/plugins/ollie-pro/inc/extensions/loader/responsive-controls/responsive-controls.css?ver=2.9.9.3" media="all">
-<link rel="EditURI" type="application/rsd+xml" title="RSD" href="/xmlrpc.php?rsd">
-<meta name="generator" content="WordPress 7.1.5">
-<link rel="canonical" href="/projects/high-performance-wordpress-architecture/">
-<link rel="shortlink" href="/?p=570">
 <style>.blog .wp-block-post-template .wp-block-post:last-child .entry-content + .wp-block-separator, .archive .wp-block-post-template .wp-block-post:last-child .entry-content + .wp-block-separator, .blog .wp-block-post-template .wp-block-post:last-child .entry-content + .wp-block-separator, .search .wp-block-post-template .wp-block-post:last-child .wp-block-post-excerpt + .wp-block-separator { display: none; }</style><script id="wp-importmap" type="importmap">
 {"imports":{"@wordpress/interactivity":"/wp-includes/js/dist/script-modules/interactivity/index.min.js?ver=6a43cba92ed701f32cd9"}}
 </script>
@@ -500,13 +528,6 @@ div[class*="is-style-excerpt-truncate-"] .wp-block-post-excerpt__excerpt {
 
 
 		<span class="sfp-actions">
-			<span class="sfp-search">
-				<button type="button" class="sfp-iconbtn sfp-search__toggle" aria-label="Search" aria-haspopup="true" aria-expanded="false" aria-controls="sfp-search-panel"><svg width="20" height="20" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg></button>
-				<form class="sfp-search__panel" id="sfp-search-panel" action="/" method="get" role="search" hidden>
-					<input class="sfp-search__input" type="search" name="s" placeholder="Search…" aria-label="Search the site" value="">
-					<button type="submit" class="sfp-search__submit" aria-label="Submit search"><svg width="20" height="20" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg></button>
-				</form>
-			</span>
 			<a class="sfp-btn-brand" href="/contact/">Hire me</a>
 		</span>
 
@@ -532,7 +553,8 @@ div[class*="is-style-excerpt-truncate-"] .wp-block-post-excerpt__excerpt {
 	</div>
 	
 
-	<div class="entry-content sfp-page-wrap sfp-project-body wp-block-post-content wp-block-post-content-"><p class="wp-block-paragraph">Rebuilt a high-traffic site's caching layer, image pipeline, and CDN configuration to achieve Google Core Web Vitals passing scores and sub-1.5 s LCP.</p></div>
+	<div class="entry-content sfp-page-wrap sfp-project-body wp-block-post-content wp-block-post-content-"><p class="wp-block-paragraph">Rebuilt a high-traffic site's caching layer, image pipeline, and CDN configuration to achieve Google Core Web Vitals passing scores and sub-1.5 s LCP.</p>
+<p class="wp-block-paragraph">I wrote more about this in <a href="/wordpress-performance-lighthouse-100/">speeding up a WordPress site from 54 to 97 on Lighthouse</a>.</p></div>
 
 </main>
 
@@ -588,7 +610,7 @@ div[class*="is-style-excerpt-truncate-"] .wp-block-post-excerpt__excerpt {
 </footer>
 </div>
 <script type="speculationrules">
-{"prefetch":[{"source":"document","where":{"and":[{"href_matches":"/astro/*"},{"not":{"href_matches":["/astro/wp-*.php","/astro/wp-admin/*","/astro/wp-content/uploads/*","/astro/wp-content/*","/astro/wp-content/plugins/*","/astro/wp-content/themes/my-ollie-child/*","/astro/wp-content/themes/ollie/*","/astro/*\\?(.+)"]}},{"not":{"selector_matches":"a[rel~=\"nofollow\"]"}},{"not":{"selector_matches":".no-prefetch, .no-prefetch a"}}]},"eagerness":"conservative"}]}
+{"prefetch":[{"source":"document","where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":["/wp-*.php","/wp-admin/*","/wp-content/uploads/*","/wp-content/*","/wp-content/plugins/*","/wp-content/themes/my-ollie-child/*","/wp-content/themes/ollie/*","/*\\?(.+)"]}},{"not":{"selector_matches":"a[rel~=\"nofollow\"]"}},{"not":{"selector_matches":".no-prefetch, .no-prefetch a"}}]},"eagerness":"conservative"}]}
 </script>
 <script data-wp-router-options="{&quot;loadOnClientNavigation&quot;:true}" fetchpriority="low" id="@wordpress/block-library/navigation/view-js-module" src="/wp-includes/js/dist/script-modules/block-library/navigation/view.min.js?ver=1bf28ded04f9f188bdcb" type="module"></script>
 <script id="sfp-site-header-js" src="/wp-content/themes/my-ollie-child/assets/js/site-header.js?ver=1795684004"></script>
