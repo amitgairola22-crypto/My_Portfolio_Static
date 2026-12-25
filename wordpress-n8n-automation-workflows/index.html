@@ -3,8 +3,6 @@
 <head><meta charset="UTF-8">
 	
 	<meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="preconnect" href="https://fonts.googleapis.com/">
-<link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin>
 <title>5 WordPress Automations You Can Build with n8n</title>
 <meta name="description" content="Five WordPress workflows I built with n8n, from contact form to CRM to weekly site health reports, and how each one is put together.">
 <meta name="robots" content="index, follow, max-image-preview:large">
@@ -74,7 +72,6 @@
  ]
 }</script>
 <link rel="dns-prefetch" href="//cdnjs.cloudflare.com">
-<link rel="dns-prefetch" href="//fonts.googleapis.com">
 
 
 
@@ -292,14 +289,10 @@ body.rtl .wp-block-navigation__responsive-container.is-menu-open .wp-block-navig
 h1:where(.wp-block-heading).has-background,h2:where(.wp-block-heading).has-background,h3:where(.wp-block-heading).has-background,h4:where(.wp-block-heading).has-background,h5:where(.wp-block-heading).has-background,h6:where(.wp-block-heading).has-background{padding:1.25em 2.375em}h1.has-text-align-left[style*=writing-mode]:where([style*=vertical-lr]),h1.has-text-align-right[style*=writing-mode]:where([style*=vertical-rl]),h2.has-text-align-left[style*=writing-mode]:where([style*=vertical-lr]),h2.has-text-align-right[style*=writing-mode]:where([style*=vertical-rl]),h3.has-text-align-left[style*=writing-mode]:where([style*=vertical-lr]),h3.has-text-align-right[style*=writing-mode]:where([style*=vertical-rl]),h4.has-text-align-left[style*=writing-mode]:where([style*=vertical-lr]),h4.has-text-align-right[style*=writing-mode]:where([style*=vertical-rl]),h5.has-text-align-left[style*=writing-mode]:where([style*=vertical-lr]),h5.has-text-align-right[style*=writing-mode]:where([style*=vertical-rl]),h6.has-text-align-left[style*=writing-mode]:where([style*=vertical-lr]),h6.has-text-align-right[style*=writing-mode]:where([style*=vertical-rl]){rotate:180deg}
 /*# sourceURL=/wp-includes/blocks/heading/style.min.css */
 </style>
-<link rel="stylesheet" id="sfp-google-fonts-css" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" media="all">
+<link rel="preload" href="/wp-content/themes/my-ollie-child/assets/fonts/plus-jakarta-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" id="sfp-tokens-css" href="/wp-content/themes/my-ollie-child/assets/css/tokens.css?ver=1796031543" media="all">
 <link rel="stylesheet" id="sfp-site-chrome-css" href="/wp-content/themes/my-ollie-child/assets/css/site-chrome.css?ver=1796028846" media="all">
 <link rel="stylesheet" id="sfp-homepage-css" href="/wp-content/themes/my-ollie-child/assets/css/homepage.css?ver=1796028609" media="all">
-<link rel="stylesheet" id="sfp-page-about-css" href="/wp-content/themes/my-ollie-child/assets/css/page-about.css?ver=1796028852" media="all">
-<link rel="stylesheet" id="sfp-page-projects-css" href="/wp-content/themes/my-ollie-child/assets/css/page-projects.css?ver=1796021961" media="all">
-<link rel="stylesheet" id="sfp-page-contact-css" href="/wp-content/themes/my-ollie-child/assets/css/page-contact.css?ver=1796021692" media="all">
-<link rel="stylesheet" id="sfp-page-news-css" href="/wp-content/themes/my-ollie-child/assets/css/page-news.css?ver=1795603038" media="all">
 <style id="wp-emoji-styles-inline-css">
 
 	img.wp-smiley, img.emoji {
@@ -333,7 +326,6 @@ h1:where(.wp-block-heading).has-background,h2:where(.wp-block-heading).has-backg
 .skip-link.screen-reader-text{border:0;clip-path:inset(50%);height:1px;margin:-1px;overflow:hidden;padding:0;position:absolute!important;width:1px;word-wrap:normal!important;word-break:normal!important}.skip-link.screen-reader-text:focus{background-color:#eee;clip-path:none;color:#444;display:block;font-size:1em;height:auto;left:5px;line-height:normal;padding:15px 23px 14px;text-decoration:none;top:5px;width:auto;z-index:100000}
 /*# sourceURL=/wp-includes/css/wp-block-template-skip-link.min.css */
 </style>
-<link rel="stylesheet" id="ollie-parent-style-css" href="/wp-content/themes/ollie/style.css?ver=7.1.5" media="all">
 <link rel="stylesheet" id="my-ollie-child-style-css" href="/wp-content/themes/my-ollie-child/style.css?ver=1.0.0" media="all">
 <link rel="stylesheet" id="ollie-css" href="/wp-content/themes/ollie/style.css?ver=1.0.0" media="all">
 <link rel="stylesheet" id="ollie-responsive-css" href="/wp-content/plugins/ollie-pro/inc/extensions/loader/responsive-controls/responsive-controls.css?ver=2.9.9.3" media="all">
@@ -512,6 +504,18 @@ h1:where(.wp-block-heading).has-background,h2:where(.wp-block-heading).has-backg
 
 
 <p class="wp-block-paragraph">If you’re managing WordPress sites professionally and not using some form of automation for repetitive operations, you’re leaving time on the table. n8n is a low-barrier way to start — self-hostable, free for most use cases, and genuinely fun to work with.</p>
+			</div>
+		</div>
+	</section>
+
+	<section class="sfp-author" aria-label="About the author">
+		<div class="sfp-author__inner">
+			<div class="sfp-author__box">
+				<span class="sfp-author__mark" aria-hidden="true">AG</span>
+				<div>
+					<p class="sfp-author__name">Written by <a href="/about/" rel="author">Amit Gairola</a></p>
+					<p class="sfp-author__bio">PHP and WordPress developer at Digital Suntech in Chandigarh, India. I build custom themes, plugins, APIs and automation. <a href="/contact/">Get in touch</a> if you need a hand with something similar.</p>
+				</div>
 			</div>
 		</div>
 	</section>
